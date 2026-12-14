@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+
+{% block title %}Scan #{{ scan.id }} Analysis | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4 fl-reveal">
+    <!-- Top Header & Actions -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb small mb-1">
+                    <li class="breadcrumb-item"><a href="{% url 'user:dashboard' %}">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'user:history' %}">History</a></li>
+                    <li class="breadcrumb-item active">Scan #{{ scan.id }}</li>
+                </ol>
+            </nav>
+            <h2 class="section-heading mb-0">
+                Unified Fruit Analysis — {{ scan.fruit_name|default:"Pending Scan" }}
+            </h2>
+            <p class="text-muted small mb-0">
+                Scanned on {{ scan.created_at|date:"d M Y, h:i A" }} &bull; Model: {{ scan.model_version|default:"MobileNetV2" }}
+            </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'user:scan_report_pdf' scan.id %}" class="btn btn-fruit btn-sm">
+                <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF Report
+            </a>
+            <a href="{% url 'user:scanner' %}" class="btn btn-outline-fruit btn-sm">
+                <i class="bi bi-camera me-1"></i>New Scan
+            </a>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteScanModal">
+                <i class="bi bi-trash me-1"></i>Delete
+            </button>
+        </div>
+    </div>
+
+    {% if scan.ripeness == 'Pending' %}
+        <div class="alert alert-warning">
+            This scan was uploaded before AI inference was connected and has no stored prediction results.
+            Please upload or capture a new image in the <a href="{% url 'user:scanner' %}" class="alert-link">Unified Scanner</a>.
+        </div>
+    {% endif %}
+
+    <!-- Image + Sections A & B -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+            <div class="fl-card p-3 h-100 text-center">
+                {% if detail and detail.annotated_image %}
+                    <img src="{{ detail.annotated_image.url }}" alt="YOLO detected fruit" class="scanner-media-box mb-2">
+                    <div class="small text-muted">YOLOv8 Annotated Image</div>
+                {% else %}
+                    <img src="{{ scan.fruit_image.url }}" alt="{{ scan.fruit_name }}" class="scanner-media-box mb-2">
+                    <div class="small text-muted">Uploaded / Captured Image</div>
+                {% endif %}
+                {% if scan.inventory_item %}
+                    <div class="mt-2 small">
+                        <span class="badge bg-success-subtle text-success">
+                            Linked Inventory: {{ scan.inventory_item.fruit_name }}
+                        </span>
+                    </div>
+                {% endif %}
+                {% if scan.notes %}
+                    <div class="mt-2 small text-muted">Note: {{ scan.notes }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-7 d-grid gap-4">
+            <!-- Section A: Fruit Identification -->
+            <div class="fl-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="section-heading mb-0">A. Fruit Identification</h5>
+                    {% if scan.fruit_confidence_pct %}
+                        <span class="badge bg-success fs-6">{{ scan.fruit_confidence_pct }}% Confidence</span>
+                    {% endif %}
+                </div>
+                <div class="fs-3 fw-bold mb-2">{{ scan.fruit_name|default:"Not Identified" }}</div>
+
+                {% if fruit_probs_top %}
+                    <div class="small text-muted mb-2">Top MobileNetV2 class probabilities:</div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        {% for fname, pct in fruit_probs_top %}
+                            <span class="badge bg-light text-dark border">{{ fname }}: {{ pct }}%</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="p-2 rounded bg-light border small">
+                    <strong>YOLOv8 Object Detection:</strong>
+                    {% if yolo_detections %}
+                        {{ scan.yolo_summary }}
+                        <ul class="mb-0 mt-1">
+                            {% for d in yolo_detections %}
+                                <li>{{ d.class_name }} ({{ d.confidence }}%) &mdash; Box {{ d.bbox_xyxy }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% elif yolo_status.available %}
+                        {{ scan.yolo_summary|default:"No bounding boxes detected above threshold." }}
+                    {% else %}
+                        <span class="text-muted">{{ scan.yolo_summary|default:yolo_status.note }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Section B: Ripeness Analysis -->
+            <div class="fl-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="section-heading mb-0">B. Ripeness Analysis</h5>
+                    {% if scan.ripeness_confidence_pct %}
+                        <span class="badge bg-warning text-dark fs-6">{{ scan.ripeness_confidence_pct }}% Confidence</span>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge-stage stage-{{ scan.ripeness|lower }} fs-6">{{ scan.ripeness }}</span>
+                    <span class="fw-semibold">{{ scan.freshness }}</span>
+                </div>
+
+                {% if ripeness_info.meaning %}
+                    <p class="small text-muted mb-2">{{ ripeness_info.meaning }}</p>
+                {% endif %}
+
+                {% if stage_probs %}
+                    <div class="row g-2 mt-2">
+                        {% for stg, pct in stage_probs.items %}
+                            <div class="col-6 col-sm">
+                                <div class="small text-muted">{{ stg }}</div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" style="width: {{ pct }}%;"></div>
+                                </div>
+                                <div class="small fw-semibold">{{ pct }}%</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Sections C, D, E, F -->
+    <div class="row g-4 mb-4">
+        <!-- Section C: Visible Surface Condition -->
+        <div class="col-lg-6">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">C. Visible Surface Condition (Image Metrics)</h5>
+                {% if surface.observations %}
+                    <div class="row g-2 text-center mb-3 small">
+                        <div class="col-3">
+                            <div class="p-2 rounded bg-light border">
+                                <div class="text-muted">Green</div>
+                                <div class="fw-bold">{{ surface.green_pct }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="p-2 rounded bg-light border">
+                                <div class="text-muted">Yellow</div>
+                                <div class="fw-bold">{{ surface.yellow_orange_pct }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="p-2 rounded bg-light border">
+                                <div class="text-muted">Red</div>
+                                <div class="fw-bold">{{ surface.red_pct }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="p-2 rounded bg-light border">
+                                <div class="text-muted">Dark</div>
+                                <div class="fw-bold">{{ surface.dark_pct }}%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="small mb-2">
+                        {% for obs in surface.observations %}
+                            <li>{{ obs }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="small text-muted">No pixel surface analysis recorded for this scan.</p>
+                {% endif %}
+                <div class="alert alert-light border small mb-0">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Camera images show surface appearance only — they cannot detect internal rot, smell, taste, or microbiological safety.
+                </div>
+            </div>
+        </div>
+
+        <!-- Section D: Reference Nutrition Information -->
+        <div class="col-lg-6">
+            <div class="fl-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-heading mb-0">D. Reference Nutrition (per 100 g)</h5>
+                    <span class="badge bg-secondary-subtle text-secondary">Reference Table</span>
+                </div>
+                {% if nutrition %}
+                    <div class="row g-2 small mb-3">
+                        <div class="col-4"><div class="p-2 bg-light rounded border">Calories<br><strong>{{ nutrition.calories_kcal }} kcal</strong></div></div>
+                        <div class="col-4"><div class="p-2 bg-light rounded border">Carbs<br><strong>{{ nutrition.carbohydrates_g }} g</strong></div></div>
+                        <div class="col-4"><div class="p-2 bg-light rounded border">Protein<br><strong>{{ nutrition.protein_g }} g</strong></div></div>
+                        <div class="col-4"><div class="p-2 bg-light rounded border">Fat<br><strong>{{ nutrition.fat_g }} g</strong></div></div>
+                        <div class="col-4"><div class="p-2 bg-light rounded border">Fiber<br><strong>{{ nutrition.fiber_g }} g</strong></div></div>
+                        <div class="col-4"><div class="p-2 bg-light rounded border">Vitamin C<br><strong>{{ nutrition.vitamin_c_mg }} mg</strong></div></div>
+                        <div class="col-12"><div class="p-2 bg-light rounded border">Potassium: <strong>{{ nutrition.potassium_mg }} mg</strong></div></div>
+                    </div>
+                    <div class="small text-muted">
+                        <strong>Source:</strong> {{ nutrition.source }}.<br>
+                        <em>Note: Reference table values only — a photograph does not measure nutrients of a specific fruit.</em>
+                    </div>
+                {% else %}
+                    <p class="small text-muted mb-0">Reference nutrition data unavailable for this entry.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Section E: Shelf-Life Forecasting -->
+        <div class="col-lg-6">
+            <div class="fl-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="section-heading mb-0">E. Approximate Shelf-Life Forecast</h5>
+                    <span class="badge bg-info-subtle text-info-emphasis">Estimate Only</span>
+                </div>
+                <div class="fs-4 fw-bold text-success mb-2">{{ scan.estimated_shelf_life_days|default:"N/A" }}</div>
+                <p class="small mb-2">{{ scan.shelf_life_summary }}</p>
+
+                {% if shelf_details.factors_considered %}
+                    <div class="small fw-semibold text-muted mb-1">Factors considered:</div>
+                    <ul class="small text-muted mb-2">
+                        {% for factor in shelf_details.factors_considered %}
+                            <li>{{ factor }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <div class="alert alert-warning small mb-0 py-2">
+                    <strong>Disclaimer:</strong> Approximate storage estimate only — not an exact expiry date or food-safety determination.
+                </div>
+            </div>
+        </div>
+
+        <!-- Section F: Recommended Actions -->
+        <div class="col-lg-6">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">F. Recommended Actions &amp; Storage Guidance</h5>
+                <p class="fw-semibold mb-2">{{ scan.recommended_action|default:"Inspect fruit manually before eating." }}</p>
+                {% if shelf_details.recommendations %}
+                    <ul class="small mb-3">
+                        {% for rec in shelf_details.recommendations %}
+                            <li class="mb-1">{{ rec }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'user:tracker' %}?fruit={{ scan.fruit_name|urlencode }}" class="btn btn-outline-fruit btn-sm">
+                        <i class="bi bi-graph-up-arrow me-1"></i>Track Ripeness Over Time
+                    </a>
+                    <a href="{% url 'user:fruit_doctor' %}?fruit={{ scan.fruit_name|urlencode }}&stage={{ scan.ripeness|urlencode }}" class="btn btn-outline-fruit btn-sm">
+                        <i class="bi bi-heart-pulse me-1"></i>Open Fruit Doctor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if doctor_guide %}
+        <div class="fl-card p-4">
+            <h5 class="section-heading mb-3"><i class="bi bi-heart-pulse me-2"></i>Fruit Doctor Quick Reference — {{ doctor_guide.fruit_name }}</h5>
+            <div class="row g-3">
+                {% for qa in doctor_guide.qa_items %}
+                    <div class="col-md-6">
+                        <div class="p-3 rounded bg-light border h-100">
+                            <div class="fw-semibold small text-success mb-1">{{ qa.question }}</div>
+                            <div class="small text-muted">{{ qa.answer }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteScanModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete Scan #{{ scan.id }}?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body small">
+                Are you sure you want to delete this scan record ({{ scan.fruit_name|default:"Pending" }})? This cannot be undone.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <form method="post" action="{% url 'user:scan_delete' scan.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Confirm Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

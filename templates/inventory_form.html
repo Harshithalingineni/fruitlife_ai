@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ mode }} Fruit Batch | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="fl-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="section-heading mb-0">{{ mode }} Inventory Batch</h3>
+                    <a href="{% url 'user:inventory_list' %}" class="btn btn-outline-fruit btn-sm">Back to Inventory</a>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Fruit Type</label>
+                            {{ form.fruit_name }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Quantity</label>
+                            {{ form.quantity }}
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Unit</label>
+                            {{ form.unit }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Purchase Date</label>
+                            {{ form.purchase_date }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Storage Condition</label>
+                            {{ form.storage_condition }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Status</label>
+                            {{ form.status }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Est. Consume / Check By (Optional)</label>
+                            {{ form.estimated_consume_by }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Notes</label>
+                            {{ form.notes }}
+                        </div>
+                    </div>
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger small mt-3">{{ form.errors }}</div>
+                    {% endif %}
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-fruit px-4">Save Batch</button>
+                        <a href="{% url 'user:inventory_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

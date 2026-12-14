@@ -1,0 +1,73 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Scan Management | FruitLife AI Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h2 class="section-heading mb-0">Scan Management</h2>
+    <form method="get" class="d-flex flex-wrap gap-2">
+        <input type="text" name="q" value="{{ query }}" class="form-control form-control-sm" placeholder="Username or fruit...">
+        <select name="ripeness" class="form-select form-select-sm" style="width: auto;">
+            <option value="">All Ripeness</option>
+            {% for r in 'Unripe,Turning,Ripe,Overripe,Spoiled,Pending'|make_list %}{% endfor %}
+            <option value="Unripe" {% if ripeness_filter == 'Unripe' %}selected{% endif %}>Unripe</option>
+            <option value="Turning" {% if ripeness_filter == 'Turning' %}selected{% endif %}>Turning</option>
+            <option value="Ripe" {% if ripeness_filter == 'Ripe' %}selected{% endif %}>Ripe</option>
+            <option value="Overripe" {% if ripeness_filter == 'Overripe' %}selected{% endif %}>Overripe</option>
+            <option value="Spoiled" {% if ripeness_filter == 'Spoiled' %}selected{% endif %}>Spoiled</option>
+            <option value="Pending" {% if ripeness_filter == 'Pending' %}selected{% endif %}>Pending</option>
+        </select>
+        <button type="submit" class="btn btn-fruit btn-sm">Filter</button>
+    </form>
+</div>
+
+<div class="fl-card p-3 p-md-4">
+    {% if scans %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>User</th>
+                        <th>Fruit</th>
+                        <th>Ripeness</th>
+                        <th>Confidence</th>
+                        <th>Date</th>
+                        <th class="text-end">Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in scans %}
+                        <tr>
+                            <td>#{{ s.id }}</td>
+                            <td><img src="{{ s.fruit_image.url }}" alt="{{ s.fruit_name }}" class="thumb-img"></td>
+                            <td>{{ s.user.username }}</td>
+                            <td>{{ s.fruit_name|default:"Pending" }}</td>
+                            <td><span class="badge-stage stage-{{ s.ripeness|lower }}">{{ s.ripeness }}</span></td>
+                            <td class="small">
+                                {% if s.fruit_confidence_pct %}
+                                    {{ s.fruit_confidence_pct }}% / {{ s.ripeness_confidence_pct }}%
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            <td class="small text-muted">{{ s.created_at|date:"d M Y, h:i A" }}</td>
+                            <td class="text-end">
+                                <form method="post" action="{% url 'admin_panel:scan_delete' s.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete scan #{{ s.id }}?');">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted small mb-0">No matching scans found.</p>
+    {% endif %}
+</div>
+{% endblock %}

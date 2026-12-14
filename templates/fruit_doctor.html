@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Fruit Doctor | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4 fl-reveal">
+    <div class="mb-4">
+        <h2 class="section-heading mb-0"><i class="bi bi-heart-pulse me-2"></i>Fruit Doctor</h2>
+        <p class="text-muted small mb-0">
+            Controlled post-harvest knowledge base for storage, browning causes, ripening control, and visible deterioration signs.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Ask Fruit Doctor -->
+        <div class="col-lg-6">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">Ask Fruit Doctor</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Fruit</label>
+                            <select name="fruit" class="form-select form-select-sm">
+                                {% for f in fruit_choices %}
+                                    <option value="{{ f }}" {% if f == selected_fruit %}selected{% endif %}>{{ f }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Ripeness Stage</label>
+                            <select name="stage" class="form-select form-select-sm">
+                                {% for s in stage_choices %}
+                                    <option value="{{ s }}" {% if s == selected_stage %}selected{% endif %}>{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Your Question</label>
+                        <input type="text" name="question" id="doctorQuestionInput" value="{{ question }}" class="form-control" placeholder="e.g. Why is this fruit turning brown?" required>
+                    </div>
+                    <button type="submit" class="btn btn-fruit btn-sm px-4">Get Guidance</button>
+                </form>
+
+                <div class="mt-3">
+                    <div class="small text-muted mb-1">Quick topics:</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for key, prompt in common_topics %}
+                            <button type="button" class="btn btn-light border btn-sm quick-topic-btn" data-question="{{ prompt }}">
+                                {{ prompt }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if qa_answer %}
+                    <div class="alert alert-success mt-3 mb-0 small">
+                        <div class="fw-bold mb-1">Fruit Doctor Answer:</div>
+                        <div>{{ qa_answer.answer }}</div>
+                        <div class="text-muted mt-1"><em>{{ qa_answer.safety_note }}</em></div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Browse Fruit Guide -->
+        <div class="col-lg-6">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">Browse Fruit Knowledge Base</h5>
+                <form method="get" class="row g-2 align-items-end mb-3">
+                    <div class="col-5">
+                        <label class="form-label small fw-semibold">Fruit</label>
+                        <select name="fruit" class="form-select form-select-sm">
+                            {% for f in fruit_choices %}
+                                <option value="{{ f }}" {% if f == selected_fruit %}selected{% endif %}>{{ f }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label small fw-semibold">Stage</label>
+                        <select name="stage" class="form-select form-select-sm">
+                            {% for s in stage_choices %}
+                                <option value="{{ s }}" {% if s == selected_stage %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-3">
+                        <button type="submit" class="btn btn-outline-fruit btn-sm w-100">Load</button>
+                    </div>
+                </form>
+
+                <div class="p-3 rounded bg-light border small mb-2">
+                    <strong>Ethylene Note ({{ guide.fruit_name }}):</strong> {{ guide.ethylene_note }}
+                </div>
+                <div class="alert alert-light border small mb-0">
+                    <i class="bi bi-shield-check text-success me-1"></i>
+                    {{ guide.safety_note }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Q&A Cards -->
+    <div class="fl-card p-4">
+        <h5 class="section-heading mb-3">{{ guide.fruit_name }} ({{ guide.ripeness }}) — Complete Guidance</h5>
+        <div class="row g-3">
+            {% for qa in guide.qa_items %}
+                <div class="col-md-6">
+                    <div class="p-3 rounded bg-light border h-100">
+                        <h6 class="fw-bold text-success mb-2">{{ qa.question }}</h6>
+                        <p class="small text-muted mb-0">{{ qa.answer }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.quick-topic-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        document.getElementById('doctorQuestionInput').value = this.dataset.question;
+    });
+});
+</script>
+{% endblock %}

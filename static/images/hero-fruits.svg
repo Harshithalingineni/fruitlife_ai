@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Fresh fruits and green leaves illustration">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9f7df"/>
+      <stop offset="100%" stop-color="#d4f0be"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#1b6b37"/>
+    </linearGradient>
+    <linearGradient id="appleGrad" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#ff6b4a"/>
+      <stop offset="100%" stop-color="#c82333"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#e67e22"/>
+    </linearGradient>
+    <linearGradient id="bananaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft backdrop circle -->
+  <circle cx="260" cy="215" r="175" fill="url(#bgGlow)"/>
+  <circle cx="260" cy="215" r="142" fill="none" stroke="#84cc16" stroke-width="2" stroke-dasharray="8 8" opacity="0.5"/>
+
+  <!-- Floating Leaves -->
+  <path d="M90 120 C125 85, 165 100, 150 140 C125 155, 95 145, 90 120 Z" fill="url(#leafGrad)" opacity="0.9"/>
+  <path d="M385 85 C425 75, 445 110, 415 135 C390 135, 375 110, 385 85 Z" fill="url(#leafGrad)" opacity="0.85"/>
+  <path d="M405 275 C445 265, 460 300, 425 320 C400 315, 392 292, 405 275 Z" fill="url(#leafGrad)" opacity="0.8"/>
+
+  <!-- Banana -->
+  <path d="M125 275 C175 335, 295 340, 375 265 C355 295, 265 365, 145 305 C130 297, 120 286, 125 275 Z" fill="url(#bananaGrad)" stroke="#ca8a04" stroke-width="2"/>
+  <path d="M135 282 C195 325, 295 325, 365 262 C345 245, 295 280, 160 268 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+
+  <!-- Orange -->
+  <circle cx="325" cy="225" r="64" fill="url(#orangeGrad)"/>
+  <circle cx="305" cy="202" r="16" fill="#ffd89b" opacity="0.35"/>
+  <path d="M325 160 C340 135, 370 138, 365 162 C350 172, 332 168, 325 160 Z" fill="#227840"/>
+
+  <!-- Apple -->
+  <path d="M210 130 C165 125, 130 165, 138 220 C145 268, 178 292, 205 286 C215 284, 222 284, 232 286 C260 292, 292 266, 298 218 C306 164, 270 125, 226 130 C220 132, 215 132, 210 130 Z" fill="url(#appleGrad)"/>
+  <ellipse cx="182" cy="175" rx="14" ry="26" transform="rotate(-18 182 175)" fill="#ffffff" opacity="0.22"/>
+  <path d="M218 134 C218 108, 228 95, 240 90" fill="none" stroke="#5c3a21" stroke-width="6" stroke-linecap="round"/>
+  <path d="M224 114 C248 92, 278 102, 268 128 C250 135, 232 128, 224 114 Z" fill="url(#leafGrad)"/>
+
+  <!-- Grapes cluster -->
+  <g fill="#6d28d9" stroke="#5b21b6" stroke-width="1.5">
+    <circle cx="240" cy="245" r="17"/>
+    <circle cx="268" cy="248" r="17"/>
+    <circle cx="254" cy="272" r="17"/>
+    <circle cx="282" cy="274" r="16"/>
+    <circle cx="267" cy="296" r="15"/>
+  </g>
+  <circle cx="235" cy="239" r="5" fill="#c4b5fd" opacity="0.4"/>
+  <circle cx="263" cy="242" r="5" fill="#c4b5fd" opacity="0.4"/>
+
+  <!-- Subtle AI scan frame corners -->
+  <g stroke="#185c30" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.65">
+    <path d="M98 78 L98 54 L122 54"/>
+    <path d="M398 54 L422 54 L422 78"/>
+    <path d="M98 342 L98 366 L122 366"/>
+    <path d="M398 366 L422 366 L422 342"/>
+  </g>
+</svg>

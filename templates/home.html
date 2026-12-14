@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FruitLife AI — See the Fruit. Understand Its Life.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero -->
+    <section class="fl-hero p-4 p-lg-5 mb-5 fl-reveal">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <div class="fl-leaf-pill mb-3">
+                    <i class="bi bi-leaf-fill"></i>
+                    <span>Visual Ripeness Progression &amp; Freshness Forecasting</span>
+                </div>
+                <h1 class="display-3 fw-bold section-heading mb-2">
+                    FruitLife <span class="brand-highlight">AI</span>
+                </h1>
+                <h2 class="h4 fw-semibold text-dark mb-3">
+                    Discover the Intelligence Behind Every Fruit.
+                </h2>
+                <p class="text-muted mb-4">
+                    <strong>See the Fruit. Understand Its Life.</strong> Upload or capture one fruit image to run
+                    AI fruit identification, five-stage ripeness classification, visible surface inspection,
+                    reference nutrition lookup, and approximate shelf-life forecasting.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'user:dashboard' %}" class="btn btn-lime btn-lg px-4">
+                            Get Started <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        <a href="{% url 'user:scanner' %}" class="btn btn-fruit btn-lg px-4">
+                            <i class="bi bi-camera me-1"></i>Open Scanner
+                        </a>
+                    {% else %}
+                        <a href="{% url 'user:register' %}" class="btn btn-lime btn-lg px-4">
+                            Get Started <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        <a href="{% url 'user:guest_scanner' %}" class="btn btn-fruit btn-lg px-4">
+                            <i class="bi bi-camera-fill me-1"></i>Try Guest Scanner
+                        </a>
+                        <a href="{% url 'user:login' %}" class="btn btn-outline-fruit btn-lg px-4">
+                            Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <div class="fl-float">
+                    <img src="{% static 'images/hero-fruits.svg' %}"
+                         alt="Fresh fruits with green leaves"
+                         class="img-fluid"
+                         style="max-height: 360px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Select Portal or Guest Scanner -->
+    {% if not user.is_authenticated %}
+        <section class="mb-5">
+            <div class="text-center mb-4 fl-reveal">
+                <h2 class="section-heading">Choose How You Want to Start</h2>
+                <p class="text-muted mb-0">Try the AI scanner right away, or sign in to the User or Admin portal.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fl-reveal fl-stagger-1">
+                    <div class="fl-card p-4 h-100 fl-card-hover border-success">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fs-2 text-success"><i class="bi bi-camera-fill"></i></span>
+                            <span class="badge bg-success-subtle text-success">Instant Try</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">Guest Scanner</h4>
+                        <p class="text-muted small mb-4">
+                            Upload or capture a fruit image before logging in to view fruit ID, ripeness stage,
+                            reference nutrition, and approximate shelf-life forecast.
+                        </p>
+                        <a href="{% url 'user:guest_scanner' %}" class="btn btn-lime w-100">
+                            Try Guest Scanner &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fl-reveal fl-stagger-2">
+                    <div class="fl-card p-4 h-100 fl-card-hover">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fs-2 text-success"><i class="bi bi-person-circle"></i></span>
+                            <span class="badge bg-success-subtle text-success">User Portal</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">User Sign In / Register</h4>
+                        <p class="text-muted small mb-4">
+                            Save scan history, track ripeness progression over time, manage fruit inventory,
+                            receive storage reminders, use Fruit Doctor, and download PDF reports.
+                        </p>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'user:login' %}" class="btn btn-fruit flex-fill">User Login</a>
+                            <a href="{% url 'user:register' %}" class="btn btn-outline-fruit flex-fill">Register</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fl-reveal fl-stagger-3">
+                    <div class="fl-card p-4 h-100 fl-card-hover">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fs-2 text-dark"><i class="bi bi-shield-lock-fill"></i></span>
+                            <span class="badge bg-dark">Staff Only</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">Admin Panel</h4>
+                        <p class="text-muted small mb-4">
+                            Access platform analytics, registered users, scan management, AI evaluation reports,
+                            and confusion matrix diagnostics.
+                        </p>
+                        <a href="{% url 'admin_panel:login' %}" class="btn btn-dark w-100">
+                            Admin Sign In &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- How It Works -->
+    <section class="mb-5">
+        <div class="text-center mb-4 fl-reveal">
+            <h2 class="section-heading">How FruitLife AI Works</h2>
+            <p class="text-muted">One photograph triggers a unified, transparent analysis pipeline.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 fl-reveal fl-stagger-1">
+                <div class="fl-card p-4 h-100 fl-card-hover">
+                    <div class="fs-2 text-success mb-2"><i class="bi bi-camera-fill"></i></div>
+                    <h5 class="fw-bold">1. Upload or Capture</h5>
+                    <p class="text-muted small mb-0">
+                        Use your device camera or upload a photo once. Choose your storage method and optionally link an inventory batch.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 fl-reveal fl-stagger-2">
+                <div class="fl-card p-4 h-100 fl-card-hover">
+                    <div class="fs-2 text-success mb-2"><i class="bi bi-diagram-3-fill"></i></div>
+                    <h5 class="fw-bold">2. Unified AI Analysis</h5>
+                    <p class="text-muted small mb-0">
+                        An unknown-image filter checks for supported fruits first, then MobileNetV2 predicts fruit type and ripeness stage.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 fl-reveal fl-stagger-3">
+                <div class="fl-card p-4 h-100 fl-card-hover">
+                    <div class="fs-2 text-success mb-2"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+                    <h5 class="fw-bold">3. Forecast &amp; Act</h5>
+                    <p class="text-muted small mb-0">
+                        Review reference nutrition, approximate shelf-life window, Fruit Doctor tips, PDF reports, and ripeness tracking over time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Fruits & Stages -->
+    <section class="row g-4 fl-reveal">
+        <div class="col-lg-7">
+            <div class="fl-card p-4 h-100">
+                <h4 class="section-heading mb-3">AI Technology &amp; Key Features</h4>
+                <div class="row g-3 small">
+                    <div class="col-sm-6">
+                        <strong><i class="bi bi-check2-circle text-success me-1"></i>MobileNetV2 Dual-Head Model</strong>
+                        <p class="text-muted mb-0">Classifies 10 fruit types &amp; 5 ripeness stages ({% if classifier_ready %}Ready{% else %}Setup needed{% endif %}).</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <strong><i class="bi bi-shield-check text-success me-1"></i>Unknown-Image Filter</strong>
+                        <p class="text-muted mb-0">Filters non-fruit objects &amp; untrained fruits before reporting predictions.</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <strong><i class="bi bi-bounding-box text-success me-1"></i>YOLOv8 Localization</strong>
+                        <p class="text-muted mb-0">Optional bounding-box detection ({% if yolo_ready %}Active{% else %}Pending dataset{% endif %}).</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <strong><i class="bi bi-file-earmark-pdf text-success me-1"></i>PDF Reports &amp; Fruit Doctor</strong>
+                        <p class="text-muted mb-0">Downloadable scan reports plus local Fruit Doctor &amp; Ask Me assistant.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="fl-card p-4 h-100">
+                <h4 class="section-heading mb-3">Supported Fruits &amp; Stages</h4>
+                <div class="mb-3">
+                    <div class="small fw-semibold text-muted mb-2">10 Trained Fruit Classes</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for fruit in supported_fruits %}
+                            <span class="badge bg-success-subtle text-success border border-success-subtle">{{ fruit }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div>
+                    <div class="small fw-semibold text-muted mb-2">5 Ripeness Stages</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        {% for stage in ripeness_stages %}
+                            <span class="badge-stage stage-{{ stage|lower }}">{{ stage }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

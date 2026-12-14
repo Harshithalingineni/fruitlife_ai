@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg fl-navbar sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% if user.is_authenticated %}{% url 'user:dashboard' %}{% else %}{% url 'user:home' %}{% endif %}">
+            <i class="bi bi-leaf-fill text-success"></i>
+            <span>FruitLife<span class="brand-highlight">AI</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'user:home' %}">Home</a>
+                </li>
+                {% if not user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'guest_scanner' %}active{% endif %}" href="{% url 'user:guest_scanner' %}">
+                            <i class="bi bi-camera me-1"></i>Guest Scanner
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'user:dashboard' %}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'user:scanner' %}">Scanner</a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'user:dashboard' %}" class="btn btn-fruit btn-sm">Open Dashboard</a>
+                    <form method="post" action="{% url 'user:logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'user:login' %}" class="btn btn-outline-fruit btn-sm">User Login</a>
+                    <a href="{% url 'user:register' %}" class="btn btn-lime btn-sm">Get Started</a>
+                    <a href="{% url 'admin_panel:login' %}" class="btn btn-dark btn-sm">
+                        <i class="bi bi-shield-lock me-1"></i>Admin
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

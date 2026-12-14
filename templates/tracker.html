@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}Ripeness Progression Tracker | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4 fl-reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h2 class="section-heading mb-0">Fruit Ripeness Progression Tracker</h2>
+            <p class="text-muted small mb-0">
+                Visualizes observed ripeness changes across your real saved scans over time.
+            </p>
+        </div>
+        <a href="{% url 'user:scanner' %}" class="btn btn-fruit btn-sm">
+            <i class="bi bi-camera me-1"></i>Log New Scan
+        </a>
+    </div>
+
+    <div class="alert alert-light border small mb-4">
+        <i class="bi bi-info-circle text-success me-1"></i>
+        <strong>Observed vs. Forecasted:</strong> This timeline plots only actual ripeness classifications saved from your scans.
+        A single photograph cannot generate real future visual frames; shelf-life forecasts remain separate estimates on each scan report.
+    </div>
+
+    <!-- Filter Form -->
+    <div class="fl-card p-3 mb-4">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold mb-1">Filter by Fruit Category</label>
+                <select name="fruit" class="form-select form-select-sm">
+                    <option value="">All Tracked Fruits</option>
+                    {% for f in available_fruits %}
+                        <option value="{{ f }}" {% if f == selected_fruit %}selected{% endif %}>{{ f }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold mb-1">Or Filter by Inventory Batch</label>
+                <select name="inventory" class="form-select form-select-sm">
+                    <option value="">All Batches</option>
+                    {% for b in user_batches %}
+                        <option value="{{ b.id }}" {% if b.id|stringformat:"s" == selected_inventory_id %}selected{% endif %}>
+                            #{{ b.id }} — {{ b.fruit_name }} ({{ b.purchase_date|date:"d M Y" }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-fruit btn-sm w-100">Apply</button>
+                <a href="{% url 'user:tracker' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    {% if has_records %}
+        <div class="fl-card p-4 mb-4">
+            <h5 class="section-heading mb-3">Observed Ripeness Stage Progression</h5>
+            <div style="height: 290px;">
+                <canvas id="trackerChart"></canvas>
+            </div>
+        </div>
+
+        <div class="fl-card p-4">
+            <h5 class="section-heading mb-3">Historical Scan Timeline</h5>
+            <div class="list-group list-group-flush">
+                {% for item in transitions %}
+                    <div class="list-group-item px-0 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                        <div class="d-flex align-items-center gap-3">
+                            {% if item.record.scan and item.record.scan.fruit_image %}
+                                <img src="{{ item.record.scan.fruit_image.url }}" alt="{{ item.record.fruit_name }}" class="thumb-img">
+                            {% endif %}
+                            <div>
+                                <div class="fw-bold">
+                                    {{ item.record.fruit_name }}
+                                    <span class="badge-stage stage-{{ item.record.ripeness|lower }} ms-1">{{ item.record.ripeness }}</span>
+                                </div>
+                                <div class="small text-muted">
+                                    {{ item.record.observed_at|date:"d M Y, h:i A" }}
+                                    &bull; <strong>{{ item.delta_note }}</strong>
+                                    {% if item.record.inventory_item %}
+                                        &bull; Batch #{{ item.record.inventory_item.id }}
+                                    {% endif %}
+                                </div>
+                                {% if item.record.notes %}
+                                    <div class="small text-muted">{{ item.record.notes }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if item.record.scan %}
+                            <a href="{% url 'user:scan_detail' item.record.scan.id %}" class="btn btn-outline-fruit btn-sm">View Scan</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="fl-card p-5 text-center text-muted">
+            <i class="bi bi-graph-up fs-1"></i>
+            <h5 class="mt-2">No Ripeness History Recorded Yet</h5>
+            <p class="small mb-3">Scan a fruit (optionally linked to an inventory batch) over consecutive days to track ripeness changes.</p>
+            <a href="{% url 'user:scanner' %}" class="btn btn-fruit btn-sm">Scan a Fruit</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if has_records %}
+<script>
+(function () {
+    const data = {{ chart_data_json|safe }};
+    const stageLabels = {1: 'Unripe', 2: 'Turning', 3: 'Ripe', 4: 'Overripe', 5: 'Spoiled'};
+    const ctx = document.getElementById('trackerChart');
+    if (!ctx) return;
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: 'Observed Ripeness Stage',
+                data: data.scores,
+                borderColor: '#227840',
+                backgroundColor: 'rgba(34, 120, 64, 0.14)',
+                tension: 0.25,
+                fill: true,
+                pointRadius: 6,
+                pointBackgroundColor: '#e68a1e'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    min: 1,
+                    max: 5,
+                    ticks: {
+                        stepSize: 1,
+                        callback: function (val) { return stageLabels[val] || val; }
+                    }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            const idx = context.dataIndex;
+                            return data.fruits[idx] + ': ' + data.stages[idx];
+                        }
+                    }
+                }
+            }
+        }
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

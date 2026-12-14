@@ -1,0 +1,21 @@
+{
+    "fruit_names": [
+        "Dragon_Fruit",
+        "Grape",
+        "Kiwi",
+        "Orange",
+        "Strawberry",
+        "apple",
+        "banana",
+        "custered apple",
+        "mango",
+        "pine apple"
+    ],
+    "stage_names": [
+        "Unripe",
+        "Turning",
+        "Ripe",
+        "Overripe",
+        "Spoiled"
+    ]
+}

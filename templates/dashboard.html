@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <!-- Welcome Banner -->
+    <div class="fl-stat-banner p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 fl-reveal">
+        <div>
+            <div class="small text-warning fw-semibold mb-1"><i class="bi bi-leaf-fill me-1"></i>FRUITLIFE DASHBOARD</div>
+            <h2 class="fw-bold mb-1">Welcome back, {{ request.user.username }}</h2>
+            <p class="mb-0 opacity-75">See the Fruit. Understand Its Life. — Live overview from your saved database records.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'user:scanner' %}" class="btn btn-lime">
+                <i class="bi bi-camera-fill me-1"></i>Scan Fruit
+            </a>
+            <a href="{% url 'user:inventory_create' %}" class="btn btn-light fw-semibold">
+                <i class="bi bi-plus-circle me-1"></i>Add Inventory
+            </a>
+        </div>
+    </div>
+
+    <!-- Real KPI Cards (with count-up) -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3 fl-reveal fl-stagger-1">
+            <div class="fl-card fl-card-hover p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-muted small">Total Scans</span>
+                    <i class="bi bi-camera text-success"></i>
+                </div>
+                <div class="fs-2 fw-bold text-success" data-countup="{{ total_scans }}">{{ total_scans }}</div>
+                <a href="{% url 'user:history' %}" class="small text-decoration-none">View history &rarr;</a>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3 fl-reveal fl-stagger-2">
+            <div class="fl-card fl-card-hover p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-muted small">Fruits Identified</span>
+                    <i class="bi bi-flower1 text-success"></i>
+                </div>
+                <div class="fs-2 fw-bold text-success" data-countup="{{ distinct_fruits }}">{{ distinct_fruits }}</div>
+                <div class="small text-muted">Distinct supported categories</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3 fl-reveal fl-stagger-3">
+            <div class="fl-card fl-card-hover p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-muted small">Active Inventory</span>
+                    <i class="bi bi-basket2 text-success"></i>
+                </div>
+                <div class="fs-2 fw-bold text-success" data-countup="{{ inventory_summary.active }}">{{ inventory_summary.active }}</div>
+                <div class="small text-muted">{{ inventory_summary.check_soon }} flagged "Check Soon"</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3 fl-reveal fl-stagger-4">
+            <div class="fl-card fl-card-hover p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="text-muted small">Unread Alerts</span>
+                    <i class="bi bi-bell text-success"></i>
+                </div>
+                <div class="fs-2 fw-bold text-success" data-countup="{{ unread_count }}">{{ unread_count }}</div>
+                <a href="{% url 'user:notifications' %}" class="small text-decoration-none">Open notifications &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts & Reminders Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6 fl-reveal fl-stagger-1">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">Ripeness Distribution</h5>
+                {% if total_scans > 0 %}
+                    <div style="height: 250px;">
+                        <canvas id="ripenessChart"></canvas>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-pie-chart fs-1"></i>
+                        <p class="mt-2 mb-3">No scans recorded yet. Scan a fruit to view your ripeness distribution.</p>
+                        <a href="{% url 'user:scanner' %}" class="btn btn-fruit btn-sm">Start First Scan</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-6 fl-reveal fl-stagger-2">
+            <div class="fl-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-heading mb-0">Upcoming Storage Reminders</h5>
+                    <a href="{% url 'user:inventory_list' %}" class="small text-decoration-none">Manage Inventory</a>
+                </div>
+                {% if upcoming_reminders %}
+                    <ul class="list-group list-group-flush">
+                        {% for item in upcoming_reminders %}
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ item.fruit_name }}</strong>
+                                    <span class="text-muted small">({{ item.quantity }} {{ item.unit }})</span>
+                                    <div class="small text-muted">{{ item.get_storage_condition_display }}</div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge {% if item.status == 'Check Soon' %}bg-warning text-dark{% else %}bg-success-subtle text-success{% endif %}">
+                                        {{ item.status }}
+                                    </span>
+                                    <div class="small text-muted">Est. by {{ item.estimated_consume_by|date:"d M Y" }}</div>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-calendar-check fs-1"></i>
+                        <p class="mt-2 mb-3">No inventory reminders yet. Add a fruit batch with an estimated check date.</p>
+                        <a href="{% url 'user:inventory_create' %}" class="btn btn-outline-fruit btn-sm">Add Fruit Batch</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Scans & Activity -->
+    <div class="row g-4">
+        <div class="col-lg-7 fl-reveal fl-stagger-2">
+            <div class="fl-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-heading mb-0">Recent Scans</h5>
+                    <a href="{% url 'user:history' %}" class="small text-decoration-none">All Scans</a>
+                </div>
+                {% if recent_scans %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Fruit</th>
+                                    <th>Ripeness</th>
+                                    <th>Date</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for scan in recent_scans %}
+                                    <tr>
+                                        <td>
+                                            <img src="{{ scan.fruit_image.url }}" alt="{{ scan.fruit_name }}" class="thumb-img">
+                                        </td>
+                                        <td>{{ scan.fruit_name|default:"Pending" }}</td>
+                                        <td><span class="badge-stage stage-{{ scan.ripeness|lower }}">{{ scan.ripeness }}</span></td>
+                                        <td class="small text-muted">{{ scan.created_at|date:"d M, h:i A" }}</td>
+                                        <td class="text-end">
+                                            <a href="{% url 'user:scan_detail' scan.id %}" class="btn btn-sm btn-outline-fruit">View</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        No scans yet. <a href="{% url 'user:scanner' %}">Upload or capture a fruit image</a>.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-5 fl-reveal fl-stagger-3">
+            <div class="fl-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-heading mb-0">Recent Activity &amp; Alerts</h5>
+                    <a href="{% url 'user:notifications' %}" class="small text-decoration-none">Notifications</a>
+                </div>
+                {% if recent_notifications %}
+                    <div class="list-group list-group-flush">
+                        {% for n in recent_notifications %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between">
+                                    <span class="badge bg-light text-dark border">{{ n.category }}</span>
+                                    <span class="small text-muted">{{ n.created_at|timesince }} ago</span>
+                                </div>
+                                <div class="fw-semibold small mt-1">{{ n.title }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="bi bi-bell-slash fs-2"></i>
+                        <p class="small mt-2 mb-0">No alerts yet. Alerts appear when overripe/spoiled fruit or inventory reminders are triggered.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if total_scans > 0 %}
+<script>
+    (function () {
+        const counts = {{ ripeness_counts_json|safe }};
+        const ctx = document.getElementById('ripenessChart');
+        if (!ctx) return;
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(counts),
+                datasets: [{
+                    data: Object.values(counts),
+                    backgroundColor: ['#43aa68', '#f6c23e', '#fd7e14', '#dc3545', '#4a3b3b', '#adb5bd'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    })();
+</script>
+{% endif %}
+{% endblock %}

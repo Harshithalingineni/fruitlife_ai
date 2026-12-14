@@ -1,0 +1,81 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Models &amp; Evaluation | FruitLife AI Admin{% endblock %}
+
+{% block content %}
+<h2 class="section-heading mb-4">Dataset, AI Models &amp; Evaluation Metrics</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="fl-card p-4 h-100">
+            <h5 class="section-heading mb-3">MobileNetV2 Dual-Head Classifier</h5>
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span>Model File</span>
+                    <strong>{% if classifier_status.model_exists %}Available{% else %}Missing{% endif %}</strong>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span>Version Tag</span>
+                    <strong>{{ classifier_status.model_version }}</strong>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span>Dataset Splits (CSV)</span>
+                    <strong>Train: {{ split_counts.train|default:"N/A" }} | Val: {{ split_counts.validation|default:"N/A" }} | Test: {{ split_counts.test|default:"N/A" }}</strong>
+                </li>
+                {% if eval_metrics %}
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span>Measured Test Fruit Accuracy</span>
+                        <strong>{{ eval_metrics.fruit_accuracy|floatformat:4 }} ({{ eval_metrics.total_test_images }} test images)</strong>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span>Measured Test Ripeness Accuracy</span>
+                        <strong>{{ eval_metrics.stage_accuracy|floatformat:4 }} (86.06%)</strong>
+                    </li>
+                {% endif %}
+            </ul>
+            <div class="alert alert-warning small mt-3 mb-0">
+                High accuracy on the internal split does not guarantee equivalent accuracy on unseen phone-camera photos.
+                Use <code>python training/evaluate_unseen.py --dir &lt;path&gt;</code> to benchmark genuinely unseen photos.
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="fl-card p-4 h-100">
+            <h5 class="section-heading mb-3">YOLOv8 Fruit Object Detection</h5>
+            <p class="small">
+                Status:
+                <span class="badge {% if yolo_status.available %}bg-success{% else %}bg-secondary{% endif %}">
+                    {{ yolo_status.status|upper }}
+                </span>
+            </p>
+            <p class="small text-muted">{{ yolo_status.note }}</p>
+            {% if yolo_metrics %}
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item px-0 d-flex justify-content-between"><span>mAP@50</span><strong>{{ yolo_metrics.mAP50|floatformat:4 }}</strong></li>
+                    <li class="list-group-item px-0 d-flex justify-content-between"><span>mAP@50-95</span><strong>{{ yolo_metrics.mAP50_95|floatformat:4 }}</strong></li>
+                    <li class="list-group-item px-0 d-flex justify-content-between"><span>Precision / Recall</span><strong>{{ yolo_metrics.precision|floatformat:3 }} / {{ yolo_metrics.recall|floatformat:3 }}</strong></li>
+                </ul>
+            {% else %}
+                <div class="p-3 rounded bg-light border small">
+                    <strong>Pending Steps:</strong>
+                    <ol class="mb-0 mt-1">
+                        <li>Place the complete Kaggle Fruit Detection dataset in <code>dataset/yolo_fruits/</code>.</li>
+                        <li>Run <code>python training/validate_yolo_dataset.py</code>.</li>
+                        <li>Run <code>python training/train_yolo.py</code>.</li>
+                    </ol>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if cm_exists %}
+    <div class="fl-card p-4">
+        <h5 class="section-heading mb-3">Ripeness Confusion Matrix (251 Test Images)</h5>
+        <div class="text-center">
+            <img src="{% url 'admin_panel:confusion_matrix' %}" alt="Ripeness Confusion Matrix" class="img-fluid rounded border" style="max-height: 540px;">
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

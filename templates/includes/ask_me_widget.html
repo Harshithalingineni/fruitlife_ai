@@ -1,0 +1,39 @@
+<button type="button" id="askMeFab" class="askme-fab" title="Ask Me Assistant" aria-label="Open Ask Me Assistant">
+    <i class="bi bi-chat-dots-fill"></i>
+</button>
+
+<div id="askMePanel"
+     class="askme-panel"
+     data-endpoint="{% url 'user:ask_me_api' %}"
+     data-scan-id="{% if active_scan_context %}{{ active_scan_context.id }}{% endif %}">
+    <div class="askme-header">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-robot text-warning"></i>
+            <span class="fw-semibold">Ask Me — FruitLife Assistant</span>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+            <button type="button" id="askMeClear" class="btn btn-sm btn-outline-light py-0 px-2" title="Clear chat">Clear</button>
+            <button type="button" id="askMeClose" class="btn btn-sm text-white py-0 px-1" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="askme-suggestions" aria-label="Suggested questions">
+        <button type="button" class="askme-chip" data-question="What is in my inventory?">My inventory</button>
+        <button type="button" class="askme-chip" data-question="How long will my scanned fruit last?">Current scan shelf life</button>
+        <button type="button" class="askme-chip" data-question="How should I store Banana?">Store Banana</button>
+        <button type="button" class="askme-chip" data-question="How do I use the scanner?">How to scan</button>
+    </div>
+
+    <div id="askMeMessages" class="askme-messages"></div>
+
+    <form id="askMeForm" class="askme-input-bar">
+        <div class="input-group input-group-sm">
+            <input type="text" id="askMeInput" class="form-control" placeholder="Ask about ripeness, storage, inventory..." autocomplete="off">
+            <button type="submit" class="btn btn-fruit" aria-label="Send message">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+    </form>
+</div>

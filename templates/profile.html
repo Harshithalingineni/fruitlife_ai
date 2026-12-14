@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4 fl-reveal">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="fl-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3 class="section-heading mb-0">User Profile &amp; Preferences</h3>
+                        <p class="text-muted small mb-0">Signed in as <strong>{{ request.user.username }}</strong></p>
+                    </div>
+                    <a href="{% url 'user:dashboard' %}" class="btn btn-outline-fruit btn-sm">Back to Dashboard</a>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">First Name</label>
+                            {{ user_form.first_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Last Name</label>
+                            {{ user_form.last_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email</label>
+                            {{ user_form.email }}
+                            {% for e in user_form.email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Default Storage Condition</label>
+                            {{ profile_form.preferred_storage }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">City / Location (Optional)</label>
+                            {{ profile_form.location_city }}
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check form-switch mb-2">
+                                {{ profile_form.browser_notifications_enabled }}
+                                <label class="form-check-label" for="{{ profile_form.browser_notifications_enabled.id_for_label }}">
+                                    Enable Browser Notifications
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Bio / Notes</label>
+                            {{ profile_form.bio }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-fruit px-4">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

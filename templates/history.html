@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Scan History | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4 fl-reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h2 class="section-heading mb-0">Scan History</h2>
+            <p class="text-muted small mb-0">Search, filter, inspect, export PDF reports, or remove your saved scans.</p>
+        </div>
+        <a href="{% url 'user:scanner' %}" class="btn btn-fruit">
+            <i class="bi bi-plus-circle me-1"></i>New Scan
+        </a>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="fl-card p-3 mb-4">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold mb-1">Search</label>
+                <input type="text" name="q" value="{{ query }}" class="form-control form-control-sm" placeholder="Fruit name, ripeness, or notes...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold mb-1">Fruit</label>
+                <select name="fruit" class="form-select form-select-sm">
+                    <option value="">All Fruits</option>
+                    {% for f in fruit_choices %}
+                        <option value="{{ f }}" {% if f == fruit_filter %}selected{% endif %}>{{ f }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold mb-1">Ripeness</label>
+                <select name="ripeness" class="form-select form-select-sm">
+                    <option value="">All Stages</option>
+                    {% for r in ripeness_choices %}
+                        <option value="{{ r }}" {% if r == ripeness_filter %}selected{% endif %}>{{ r }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-fruit btn-sm w-100">Filter</button>
+                <a href="{% url 'user:history' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Table -->
+    <div class="fl-card p-3 p-md-4">
+        {% if scans %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Fruit</th>
+                            <th>Ripeness</th>
+                            <th>Confidence</th>
+                            <th>Shelf-Life Est.</th>
+                            <th>Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for scan in scans %}
+                            <tr>
+                                <td>
+                                    <img src="{{ scan.fruit_image.url }}" alt="{{ scan.fruit_name }}" class="thumb-img">
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">{{ scan.fruit_name|default:"Pending" }}</div>
+                                    {% if scan.inventory_item %}
+                                        <span class="badge bg-light text-dark border small">Batch #{{ scan.inventory_item.id }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><span class="badge-stage stage-{{ scan.ripeness|lower }}">{{ scan.ripeness }}</span></td>
+                                <td class="small">
+                                    {% if scan.fruit_confidence_pct %}
+                                        Fruit: {{ scan.fruit_confidence_pct }}%<br>
+                                        Stage: {{ scan.ripeness_confidence_pct }}%
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td class="small">{{ scan.estimated_shelf_life_days|default:"—" }}</td>
+                                <td class="small text-muted">{{ scan.created_at|date:"d M Y, h:i A" }}</td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'user:scan_detail' scan.id %}" class="btn btn-sm btn-outline-fruit">Details</a>
+                                    <a href="{% url 'user:scan_report_pdf' scan.id %}" class="btn btn-sm btn-outline-secondary" title="Download PDF">
+                                        <i class="bi bi-file-earmark-pdf"></i>
+                                    </a>
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#deleteModal{{ scan.id }}"
+                                            title="Delete Scan">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+
+                                    <div class="modal fade text-start" id="deleteModal{{ scan.id }}" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h6 class="modal-title">Delete Scan #{{ scan.id }}?</h6>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body small">
+                                                    Delete {{ scan.fruit_name|default:"Pending" }} scan from {{ scan.created_at|date:"d M Y" }}?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                                                    <form method="post" action="{% url 'user:scan_delete' scan.id %}">
+                                                        {% csrf_token %}
+                                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+                <nav class="mt-3" aria-label="Scan history pagination">
+                    <ul class="pagination pagination-sm justify-content-center mb-0">
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}&fruit={{ fruit_filter|urlencode }}&ripeness={{ ripeness_filter|urlencode }}">Previous</a>
+                            </li>
+                        {% endif %}
+                        <li class="page-item disabled">
+                            <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                        </li>
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}&fruit={{ fruit_filter|urlencode }}&ripeness={{ ripeness_filter|urlencode }}">Next</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-camera fs-1"></i>
+                <h5 class="mt-2">No Matching Scans Found</h5>
+                <p class="small mb-3">Try clearing your filters or run a new fruit scan.</p>
+                <a href="{% url 'user:scanner' %}" class="btn btn-fruit btn-sm">Scan a Fruit</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

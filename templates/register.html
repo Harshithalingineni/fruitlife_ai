@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="fl-auth-wrapper row g-0 fl-reveal">
+                <div class="col-md-5 fl-auth-brand-panel p-4 p-lg-5 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                            <span class="rounded-3 d-inline-flex align-items-center justify-content-center" style="width:38px;height:38px;background:var(--fl-lime);color:var(--fl-green-deep);">
+                                <i class="bi bi-leaf-fill fs-5"></i>
+                            </span>
+                            <span class="fw-bold fs-4">FruitLife <span class="fl-leaf-accent">AI</span></span>
+                        </div>
+                        <h3 class="fw-bold mb-2">Start Smart Fruit Tracking</h3>
+                        <p class="small opacity-75 mb-4">
+                            Create your free FruitLife AI account to save fruit scans, track ripeness stages,
+                            manage your inventory, and export PDF reports.
+                        </p>
+                    </div>
+                    <ul class="list-unstyled small d-grid gap-2 mb-0 opacity-90">
+                        <li><i class="bi bi-check-circle-fill fl-leaf-accent me-2"></i>10 supported fruit classes</li>
+                        <li><i class="bi bi-check-circle-fill fl-leaf-accent me-2"></i>5 ripeness stage predictions</li>
+                        <li><i class="bi bi-check-circle-fill fl-leaf-accent me-2"></i>Built-in Ask Me &amp; Fruit Doctor</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-7 p-4 p-lg-5 bg-white">
+                    <h3 class="section-heading mb-1">Create Account</h3>
+                    <p class="text-muted small mb-3">Sign up to access your dashboard</p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label small fw-semibold">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}
+                                    <div class="form-text small">{{ field.help_text|safe }}</div>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-lime w-100 py-2">Get Started</button>
+                    </form>
+
+                    <p class="text-center small text-muted mt-4 mb-0">
+                        Already registered? <a href="{% url 'user:login' %}" class="text-success fw-semibold">Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Sign In | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="fl-auth-wrapper row g-0 fl-reveal">
+                <div class="col-md-5 fl-auth-brand-panel p-4 p-lg-5 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge bg-warning text-dark mb-3">Administrator Portal</span>
+                        <h3 class="fw-bold mb-2"><i class="bi bi-shield-lock-fill fl-leaf-accent me-2"></i>Admin Console</h3>
+                        <p class="small opacity-75 mb-4">
+                            Restricted to authorized staff accounts for viewing platform analytics,
+                            managing users and scans, and inspecting AI evaluation metrics.
+                        </p>
+                    </div>
+                    <div class="small opacity-75">
+                        Regular users should sign in through the User Portal or use the Guest Scanner.
+                    </div>
+                </div>
+
+                <div class="col-md-7 p-4 p-lg-5 bg-white">
+                    <h3 class="section-heading mb-1">Admin Sign In</h3>
+                    <p class="text-muted small mb-4">Authorized staff credentials required</p>
+
+                    {% if error_message %}
+                        <div class="alert alert-danger small">{{ error_message }}</div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_admin_username" class="form-label fw-semibold">Admin Username</label>
+                            <input type="text" name="username" id="id_admin_username" class="form-control" placeholder="Enter staff username" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_admin_password" class="form-label fw-semibold">Password</label>
+                            <input type="password" name="password" id="id_admin_password" class="form-control" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100 py-2">Sign In to Admin Panel</button>
+                    </form>
+
+                    <p class="text-center small text-muted mt-4 mb-0">
+                        Regular user? <a href="{% url 'user:login' %}" class="text-success fw-semibold">User Login</a>
+                        &bull;
+                        <a href="{% url 'user:guest_scanner' %}" class="text-decoration-none">Try Guest Scanner</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}IoT Environmental Monitor | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h2 class="section-heading mb-0"><i class="bi bi-thermometer-half me-2"></i>Optional IoT Storage Monitor</h2>
+            <p class="text-muted small mb-0">
+                Connect an optional ESP8266 or ESP32 with a DHT22 sensor to feed real storage temperature and humidity into shelf-life estimates.
+            </p>
+        </div>
+    </div>
+
+    <!-- Connection Status -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">Live Sensor Status</h5>
+                {% if is_connected and latest_reading %}
+                    <div class="alert alert-success small py-2">
+                        <i class="bi bi-wifi me-1"></i>Connected: <strong>{{ selected_device.name }}</strong>
+                    </div>
+                    <div class="row g-3 text-center mb-3">
+                        <div class="col-6">
+                            <div class="p-3 rounded bg-light border">
+                                <div class="small text-muted">Temperature</div>
+                                <div class="fs-2 fw-bold text-success">{{ latest_reading.temperature|floatformat:1 }}&deg;C</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded bg-light border">
+                                <div class="small text-muted">Humidity</div>
+                                <div class="fs-2 fw-bold text-success">{{ latest_reading.humidity|floatformat:1 }}%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="small text-muted">Last reading: {{ latest_reading.recorded_at|date:"d M Y, h:i:s A" }}</div>
+                    {% if latest_reading.alert_triggered %}
+                        <div class="alert alert-danger small mt-2 mb-0">{{ latest_reading.alert_message }}</div>
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-secondary mb-3">
+                        <strong>IoT device not connected.</strong>
+                        <p class="small mb-0 mt-1">
+                            No sensor readings received in the last 24 hours. FruitLife AI works normally without hardware using your selected storage condition.
+                        </p>
+                    </div>
+                {% endif %}
+
+                {% if selected_device %}
+                    <hr>
+                    <div class="small">
+                        <strong>Selected Device:</strong> {{ selected_device.name }} (<code>{{ selected_device.device_id }}</code>)<br>
+                        <strong>Thresholds:</strong> {{ selected_device.temp_min }}&ndash;{{ selected_device.temp_max }}&deg;C,
+                        {{ selected_device.humidity_min }}&ndash;{{ selected_device.humidity_max }}% RH<br>
+                        <strong>API Token:</strong> <code>{{ selected_device.api_token }}</code>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Historical Chart -->
+        <div class="col-lg-7">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">Historical Temperature &amp; Humidity</h5>
+                {% if readings %}
+                    <div style="height: 260px;">
+                        <canvas id="iotChart"></canvas>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-activity fs-1"></i>
+                        <p class="small mt-2 mb-0">No historical IoT readings recorded yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Device + Integration Docs -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">Register ESP8266 / ESP32 Device</h5>
+                <form method="post" action="{% url 'user:iot_device_register' %}">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Device ID</label>
+                        {{ device_form.device_id }}
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Name</label>
+                            {{ device_form.name }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Location</label>
+                            {{ device_form.location }}
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Min Temp (&deg;C)</label>
+                            {{ device_form.temp_min }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Max Temp (&deg;C)</label>
+                            {{ device_form.temp_max }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Min Humidity (%)</label>
+                            {{ device_form.humidity_min }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Max Humidity (%)</label>
+                            {{ device_form.humidity_max }}
+                        </div>
+                    </div>
+                    <div class="form-check mb-3">
+                        {{ device_form.is_active }}
+                        <label class="form-check-label small">Device Active</label>
+                    </div>
+                    <button type="submit" class="btn btn-fruit btn-sm w-100">Register Device</button>
+                </form>
+
+                {% if devices %}
+                    <hr>
+                    <h6 class="small fw-bold">Your Registered Devices</h6>
+                    <ul class="list-group list-group-flush small">
+                        {% for d in devices %}
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <a href="?device={{ d.device_id|urlencode }}" class="text-decoration-none fw-semibold">
+                                    {{ d.name }} ({{ d.device_id }})
+                                </a>
+                                <form method="post" action="{% url 'user:iot_device_delete' d.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">Remove</button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="fl-card p-4 h-100">
+                <h5 class="section-heading mb-3">ESP8266 / ESP32 API &amp; Wiring Reference</h5>
+                <p class="small text-muted">
+                    Send HTTP <code>POST</code> requests with JSON to <code>{{ request.scheme }}://{{ request.get_host }}{% url 'user:iot_ingest_api' %}</code>.
+                </p>
+                <div class="small fw-semibold mb-1">Example JSON Payload:</div>
+                <pre class="bg-light border rounded p-3 small mb-3"><code>{{ sample_payload }}</code></pre>
+                <div class="small fw-semibold mb-1">Hardware Wiring (DHT22 &rarr; ESP32 / ESP8266):</div>
+                <ul class="small text-muted mb-2">
+                    <li>DHT22 <strong>VCC</strong> &rarr; 3.3V</li>
+                    <li>DHT22 <strong>GND</strong> &rarr; GND</li>
+                    <li>DHT22 <strong>DATA</strong> &rarr; GPIO 4 (ESP32) or D2/GPIO 4 (ESP8266) with 10 k&Omega; pull-up resistor to 3.3V</li>
+                </ul>
+                <div class="small text-muted">
+                    Full Arduino firmware sketch and setup instructions are included in <code>iot/esp_dht22_client.ino</code> and <code>docs/IOT_SETUP_GUIDE.md</code>.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if readings %}
+<script>
+(function () {
+    const data = {{ chart_data_json|safe }};
+    const ctx = document.getElementById('iotChart');
+    if (!ctx) return;
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.labels,
+            datasets: [
+                {
+                    label: 'Temperature (°C)',
+                    data: data.temperatures,
+                    borderColor: '#e68a1e',
+                    tension: 0.25
+                },
+                {
+                    label: 'Humidity (%)',
+                    data: data.humidities,
+                    borderColor: '#227840',
+                    tension: 0.25
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

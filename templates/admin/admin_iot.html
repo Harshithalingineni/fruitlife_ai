@@ -1,0 +1,53 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}IoT Devices | FruitLife AI Admin{% endblock %}
+
+{% block content %}
+<h2 class="section-heading mb-4">Registered IoT Devices</h2>
+
+<div class="fl-card p-3 p-md-4">
+    {% if device_rows %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Device ID</th>
+                        <th>Name</th>
+                        <th>Owner</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Latest Reading</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in device_rows %}
+                        <tr>
+                            <td><code>{{ row.device.device_id }}</code></td>
+                            <td>{{ row.device.name }}</td>
+                            <td>{{ row.device.user.username|default:"—" }}</td>
+                            <td>{{ row.device.location }}</td>
+                            <td>
+                                {% if row.connected %}
+                                    <span class="badge bg-success">Connected</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">IoT device not connected.</span>
+                                {% endif %}
+                            </td>
+                            <td class="small">
+                                {% if row.latest %}
+                                    {{ row.latest.temperature|floatformat:1 }}&deg;C / {{ row.latest.humidity|floatformat:1 }}%
+                                    ({{ row.latest.recorded_at|date:"d M, h:i A" }})
+                                {% else %}
+                                    No readings yet
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-secondary mb-0">IoT device not connected. No devices registered yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

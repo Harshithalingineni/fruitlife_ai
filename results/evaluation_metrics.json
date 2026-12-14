@@ -1,0 +1,24 @@
+{
+    "fruit_accuracy": 1.0,
+    "stage_accuracy": 0.8605577689243028,
+    "total_test_images": 251,
+    "fruit_classes": [
+        "Dragon_Fruit",
+        "Grape",
+        "Kiwi",
+        "Orange",
+        "Strawberry",
+        "apple",
+        "banana",
+        "custered apple",
+        "mango",
+        "pine apple"
+    ],
+    "stage_classes": [
+        "Unripe",
+        "Turning",
+        "Ripe",
+        "Overripe",
+        "Spoiled"
+    ]
+}

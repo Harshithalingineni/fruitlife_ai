@@ -1,0 +1,58 @@
+<div class="fl-sidebar-brand d-flex align-items-center justify-content-between">
+    <a href="{% url 'user:dashboard' %}" class="text-decoration-none text-white d-flex align-items-center gap-2 fw-bold fs-5">
+        <span class="rounded-3 d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;background:var(--fl-lime);color:var(--fl-green-deep);">
+            <i class="bi bi-leaf-fill"></i>
+        </span>
+        <span>FruitLife <span style="color:var(--fl-lime);">AI</span></span>
+    </a>
+</div>
+
+<div class="fl-sidebar-nav">
+    <a class="fl-sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'user:dashboard' %}">
+        <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+    </a>
+    <a class="fl-sidebar-link {% if request.resolver_match.url_name == 'scanner' or request.resolver_match.url_name == 'scan' %}active{% endif %}" href="{% url 'user:scanner' %}">
+        <i class="bi bi-camera-fill"></i><span>Unified Scanner</span>
+    </a>
+    <a class="fl-sidebar-link {% if request.resolver_match.url_name == 'history' or request.resolver_match.url_name == 'scan_detail' %}active{% endif %}" href="{% url 'user:history' %}">
+        <i class="bi bi-clock-history"></i><span>Scan History</span>
+    </a>
+    <a class="fl-sidebar-link {% if request.resolver_match.url_name == 'tracker' %}active{% endif %}" href="{% url 'user:tracker' %}">
+        <i class="bi bi-graph-up-arrow"></i><span>Ripeness Tracker</span>
+    </a>
+    <a class="fl-sidebar-link {% if 'inventory' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'user:inventory_list' %}">
+        <i class="bi bi-basket2-fill"></i><span>Inventory</span>
+    </a>
+    <a class="fl-sidebar-link {% if request.resolver_match.url_name == 'fruit_doctor' %}active{% endif %}" href="{% url 'user:fruit_doctor' %}">
+        <i class="bi bi-heart-pulse-fill"></i><span>Fruit Doctor</span>
+    </a>
+    <a class="fl-sidebar-link {% if 'notification' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'user:notifications' %}">
+        <i class="bi bi-bell-fill"></i>
+        <span>Notifications</span>
+        {% if unread_notification_count > 0 %}
+            <span class="badge rounded-pill bg-danger ms-auto">{{ unread_notification_count }}</span>
+        {% endif %}
+    </a>
+    <a class="fl-sidebar-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}" href="{% url 'user:profile' %}">
+        <i class="bi bi-person-circle"></i><span>Profile</span>
+    </a>
+
+    {% if user.is_staff %}
+        <hr class="border-light opacity-25 my-2">
+        <a class="fl-sidebar-link" href="{% url 'admin_panel:dashboard' %}">
+            <i class="bi bi-shield-lock-fill"></i><span>Admin Console</span>
+        </a>
+    {% endif %}
+</div>
+
+<div class="fl-sidebar-footer">
+    <div class="small text-white-50 mb-2">
+        <i class="bi bi-person-check me-1"></i>Signed in as <strong class="text-white">{{ user.username }}</strong>
+    </div>
+    <form method="post" action="{% url 'user:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-light w-100">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+        </button>
+    </form>
+</div>

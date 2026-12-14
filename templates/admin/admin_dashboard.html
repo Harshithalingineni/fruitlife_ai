@@ -1,0 +1,173 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Admin Dashboard | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fl-reveal">
+    <div>
+        <h2 class="section-heading mb-0">System Administration Dashboard</h2>
+        <p class="text-muted small mb-0">Live database statistics, AI model health, and platform activity.</p>
+    </div>
+</div>
+
+<!-- KPI Row -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4 fl-reveal fl-stagger-1">
+        <div class="fl-card fl-card-hover p-3 h-100">
+            <div class="small text-muted">Total Registered Users</div>
+            <div class="fs-2 fw-bold text-success" data-countup="{{ total_users }}">{{ total_users }}</div>
+            <a href="{% url 'admin_panel:users' %}" class="small text-decoration-none">Manage users &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4 fl-reveal fl-stagger-2">
+        <div class="fl-card fl-card-hover p-3 h-100">
+            <div class="small text-muted">Total Scans</div>
+            <div class="fs-2 fw-bold text-success" data-countup="{{ total_scans }}">{{ total_scans }}</div>
+            <a href="{% url 'admin_panel:scans' %}" class="small text-decoration-none">Manage scans &rarr;</a>
+        </div>
+    </div>
+    <div class="col-md-4 fl-reveal fl-stagger-3">
+        <div class="fl-card fl-card-hover p-3 h-100">
+            <div class="small text-muted">Inventory Batches</div>
+            <div class="fs-2 fw-bold text-success" data-countup="{{ total_inventory }}">{{ total_inventory }}</div>
+            <div class="small text-muted">Across all accounts</div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6 fl-reveal fl-stagger-1">
+        <div class="fl-card p-4 h-100">
+            <h5 class="section-heading mb-3">Fruit Category Distribution</h5>
+            {% if fruit_dist %}
+                <div style="height: 250px;"><canvas id="adminFruitChart"></canvas></div>
+            {% else %}
+                <p class="text-muted small py-4 text-center">No identified fruit scans recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-6 fl-reveal fl-stagger-2">
+        <div class="fl-card p-4 h-100">
+            <h5 class="section-heading mb-3">Ripeness Distribution</h5>
+            {% if ripeness_dist %}
+                <div style="height: 250px;"><canvas id="adminRipenessChart"></canvas></div>
+            {% else %}
+                <p class="text-muted small py-4 text-center">No scan records yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- System Health & Recent Scans -->
+<div class="row g-4">
+    <div class="col-lg-5 fl-reveal fl-stagger-2">
+        <div class="fl-card p-4 h-100">
+            <h5 class="section-heading mb-3">System Health &amp; Models</h5>
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span>Django / Python</span>
+                    <strong>{{ system_health.django_version }} / {{ system_health.python_version }}</strong>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span>SQLite DB Size</span>
+                    <strong>{{ system_health.db_size_kb }} KB</strong>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span>MobileNetV2 Model</span>
+                    <span class="badge {% if classifier_status.model_exists %}bg-success{% else %}bg-danger{% endif %}">
+                        {% if classifier_status.model_exists %}Present{% else %}Missing{% endif %}
+                    </span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between">
+                    <span>YOLOv8 Weights</span>
+                    <span class="badge {% if yolo_status.available %}bg-success{% else %}bg-secondary{% endif %}">
+                        {{ yolo_status.status|title }}
+                    </span>
+                </li>
+                {% if eval_metrics %}
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span>Test Split Accuracy (251 imgs)</span>
+                        <strong>Fruit 100% | Stage {{ eval_metrics.stage_accuracy|floatformat:4 }}</strong>
+                    </li>
+                {% endif %}
+            </ul>
+            <a href="{% url 'admin_panel:model_evaluation' %}" class="btn btn-outline-fruit btn-sm mt-3">View Evaluation Details</a>
+        </div>
+    </div>
+
+    <div class="col-lg-7 fl-reveal fl-stagger-3">
+        <div class="fl-card p-4 h-100">
+            <h5 class="section-heading mb-3">Recent Platform Scans</h5>
+            {% if recent_scans %}
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Fruit</th>
+                                <th>Ripeness</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in recent_scans %}
+                                <tr>
+                                    <td>#{{ s.id }}</td>
+                                    <td>{{ s.user.username }}</td>
+                                    <td>{{ s.fruit_name|default:"Pending" }}</td>
+                                    <td><span class="badge-stage stage-{{ s.ripeness|lower }}">{{ s.ripeness }}</span></td>
+                                    <td class="small text-muted">{{ s.created_at|date:"d M Y, h:i A" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted small">No scans recorded.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const fruitData = {{ fruit_dist_json|safe }};
+    const ripenessData = {{ ripeness_dist_json|safe }};
+
+    const fCtx = document.getElementById('adminFruitChart');
+    if (fCtx && Object.keys(fruitData).length) {
+        new Chart(fCtx, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(fruitData),
+                datasets: [{
+                    label: 'Scans',
+                    data: Object.values(fruitData),
+                    backgroundColor: '#1e733d'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    }
+
+    const rCtx = document.getElementById('adminRipenessChart');
+    if (rCtx && Object.keys(ripenessData).length) {
+        new Chart(rCtx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(ripenessData),
+                datasets: [{
+                    data: Object.values(ripenessData),
+                    backgroundColor: ['#43aa68', '#f6c23e', '#fd7e14', '#dc3545', '#4a3b3b', '#adb5bd']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Fruit Inventory | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4 fl-reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h2 class="section-heading mb-0">Fruit Inventory Management</h2>
+            <p class="text-muted small mb-0">Track fruit batches, storage conditions, linked scans, and estimated check-by dates.</p>
+        </div>
+        <a href="{% url 'user:inventory_create' %}" class="btn btn-fruit">
+            <i class="bi bi-plus-circle me-1"></i>Add Fruit Batch
+        </a>
+    </div>
+
+    <!-- Status Filter -->
+    <div class="mb-3 d-flex flex-wrap gap-2">
+        <a href="{% url 'user:inventory_list' %}" class="btn btn-sm {% if not status_filter %}btn-fruit{% else %}btn-outline-fruit{% endif %}">All</a>
+        {% for val, label in status_choices %}
+            <a href="?status={{ val|urlencode }}" class="btn btn-sm {% if status_filter == val %}btn-fruit{% else %}btn-outline-fruit{% endif %}">{{ label }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="fl-card p-3 p-md-4">
+        {% if items %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Fruit</th>
+                            <th>Quantity</th>
+                            <th>Storage</th>
+                            <th>Purchased</th>
+                            <th>Est. Remaining</th>
+                            <th>Status</th>
+                            <th>Scans</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                            <tr>
+                                <td class="fw-bold">{{ item.fruit_name }}</td>
+                                <td>{{ item.quantity }} {{ item.unit }}</td>
+                                <td class="small">{{ item.get_storage_condition_display }}</td>
+                                <td class="small">{{ item.purchase_date|date:"d M Y" }}</td>
+                                <td class="small">
+                                    {% if item.estimated_consume_by %}
+                                        {% if item.estimated_days_remaining < 0 %}
+                                            <span class="text-danger fw-semibold">Passed window ({{ item.estimated_consume_by|date:"d M" }}) — inspect manually</span>
+                                        {% elif item.estimated_days_remaining == 0 %}
+                                            <span class="text-warning fw-semibold">Check today</span>
+                                        {% else %}
+                                            ~{{ item.estimated_days_remaining }} day(s) ({{ item.estimated_consume_by|date:"d M" }})
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted">Link a scan or set date</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form method="post" action="{% url 'user:inventory_status' item.id %}" class="d-inline">
+                                        {% csrf_token %}
+                                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()" style="width: auto;">
+                                            {% for val, label in status_choices %}
+                                                <option value="{{ val }}" {% if item.status == val %}selected{% endif %}>{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </form>
+                                </td>
+                                <td class="small">
+                                    <a href="{% url 'user:tracker' %}?inventory={{ item.id }}" class="text-decoration-none">
+                                        {{ item.scans.count }} scan(s)
+                                    </a>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'user:inventory_update' item.id %}" class="btn btn-sm btn-outline-fruit">Edit</a>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delInv{{ item.id }}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+
+                                    <div class="modal fade text-start" id="delInv{{ item.id }}" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h6 class="modal-title">Remove {{ item.fruit_name }}?</h6>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body small">Remove this inventory entry? Linked scans remain in your Scan History.</div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                                                    <form method="post" action="{% url 'user:inventory_delete' item.id %}">
+                                                        {% csrf_token %}
+                                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-basket2 fs-1"></i>
+                <h5 class="mt-2">No Fruit Inventory Entries</h5>
+                <p class="small mb-3">Add fruits you buy to track estimated storage life and reminders.</p>
+                <a href="{% url 'user:inventory_create' %}" class="btn btn-fruit btn-sm">Add First Fruit Batch</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

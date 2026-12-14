@@ -1,0 +1,434 @@
+{% extends 'base.html' %}
+
+{% block title %}Guest Fruit Scanner | FruitLife AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="alert alert-light border d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4 fl-reveal">
+        <div class="small">
+            <strong><i class="bi bi-camera-fill text-success me-1"></i>Guest Scanner Mode:</strong>
+            Try FruitLife AI before logging in. Guest scans are not saved to history or statistics.
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'user:login' %}" class="btn btn-outline-fruit btn-sm">User Login</a>
+            <a href="{% url 'user:register' %}" class="btn btn-lime btn-sm">Get Started</a>
+        </div>
+    </div>
+
+    <div class="text-center mb-4 fl-reveal">
+        <h2 class="section-heading">Guest AI Fruit Scanner</h2>
+        <p class="text-muted mb-1">
+            Upload or capture <strong>one fruit image</strong> to check whether it is a supported fruit, then view
+            ripeness, visible surface metrics, reference nutrition, and approximate shelf-life forecast.
+        </p>
+        <div class="small text-muted">
+            MobileNetV2 Classifier: <span class="badge bg-success-subtle text-success">Ready</span>
+            &nbsp;|&nbsp;
+            YOLOv8 Detector:
+            {% if yolo_status.available %}
+                <span class="badge bg-success-subtle text-success">Active</span>
+            {% else %}
+                <span class="badge bg-secondary-subtle text-secondary">Pending Dataset</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row justify-content-center mb-4 fl-reveal fl-stagger-1">
+        <div class="col-lg-9">
+            <div class="fl-card p-4 p-md-5">
+                <form method="post" action="{% url 'user:guest_scanner' %}" enctype="multipart/form-data" id="scanForm">
+                    {% csrf_token %}
+
+                    <div class="row g-4 align-items-start mb-4">
+                        <div class="col-md-6">
+                            <label for="fruitImage" class="upload-dropzone w-100" id="dropZone">
+                                <div class="fs-1 text-success mb-2"><i class="bi bi-cloud-arrow-up"></i></div>
+                                <h6 class="fw-bold mb-1">Upload Fruit Image</h6>
+                                <p class="text-muted small mb-2">Click to browse or drag &amp; drop (JPG, PNG, WEBP &le; 10 MB)</p>
+                                <input type="file" name="fruit_image" id="fruitImage" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp">
+                            </label>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="border rounded-3 p-3 bg-light h-100 text-center">
+                                <div class="small fw-semibold text-muted mb-2">Selected Image Preview</div>
+                                <div class="scan-stage" id="scanStage">
+                                    <div class="scan-line"></div>
+                                    <img id="preview" class="scanner-media-box d-none mb-2" alt="Selected fruit preview">
+                                </div>
+                                <div id="emptyPreview" class="py-5 text-muted small">
+                                    <i class="bi bi-image fs-2 d-block mb-1"></i>
+                                    No image selected yet
+                                </div>
+                                <div class="d-flex justify-content-center gap-2 mt-2">
+                                    <button type="button" id="retakeBtn" class="btn btn-outline-warning btn-sm d-none">
+                                        <i class="bi bi-arrow-repeat me-1"></i>Retake
+                                    </button>
+                                    <button type="button" id="removeBtn" class="btn btn-outline-danger btn-sm d-none">
+                                        <i class="bi bi-trash me-1"></i>Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border rounded-3 p-3 p-md-4 mb-4 bg-white">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h6 class="section-heading mb-0"><i class="bi bi-camera-video me-1"></i>Or Capture Using Device Camera</h6>
+                            <div class="d-flex align-items-center gap-2">
+                                <label for="cameraFacing" class="small text-muted mb-0">Camera:</label>
+                                <select id="cameraFacing" class="form-select form-select-sm" style="width: auto;">
+                                    <option value="environment">Rear / External (Default)</option>
+                                    <option value="user">Front / Laptop Webcam</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <video id="camera" class="scanner-media-box d-none mb-3" autoplay playsinline></video>
+                            <canvas id="canvas" class="d-none"></canvas>
+
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <button type="button" id="startCamera" class="btn btn-outline-fruit btn-sm">
+                                    <i class="bi bi-play-circle me-1"></i>Start Camera
+                                </button>
+                                <button type="button" id="capture" class="btn btn-warning btn-sm" disabled>
+                                    <i class="bi bi-camera-fill me-1"></i>Capture Photo
+                                </button>
+                                <button type="button" id="stopCamera" class="btn btn-outline-danger btn-sm" disabled>
+                                    <i class="bi bi-stop-circle me-1"></i>Stop Camera
+                                </button>
+                            </div>
+                            <div id="cameraMessage" class="small text-muted mt-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4 justify-content-center">
+                        <div class="col-md-6">
+                            <label for="storageCondition" class="form-label small fw-semibold">Storage Condition</label>
+                            <select name="storage_condition" id="storageCondition" class="form-select">
+                                {% for val, label in storage_choices %}
+                                    <option value="{{ val }}" {% if val == selected_storage %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" id="submitBtn" class="btn btn-lime btn-lg px-5">
+                            <span id="submitSpinner" class="spinner-border spinner-border-sm d-none me-2" role="status"></span>
+                            <span id="submitText">Analyze Fruit as Guest</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% if result %}
+        <hr class="my-4">
+        {% if result.is_unknown %}
+            <div class="row justify-content-center fl-reveal">
+                <div class="col-lg-9">
+                    <div class="fl-card p-4 border-warning">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-4 text-center">
+                                <img src="{{ result.preview_data_url }}" alt="Unknown uploaded image" class="scanner-media-box" style="max-height:200px;">
+                            </div>
+                            <div class="col-md-8">
+                                <span class="badge bg-warning text-dark mb-2">Unknown image</span>
+                                <h5 class="fw-bold text-dark mb-2">{{ result.unknown_info.message }}</h5>
+                                <p class="small text-muted mb-2">Supported fruits (10 classes):</p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% for fruit in result.unknown_info.supported_fruits %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle">{{ fruit }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4 fl-reveal">
+                <div>
+                    <h3 class="section-heading mb-0">Guest Analysis Results — {{ result.classification.fruit_name }}</h3>
+                    <p class="text-muted small mb-0">Model: {{ result.classification.model_version }} (Unsaved guest preview)</p>
+                </div>
+                <a href="{% url 'user:register' %}" class="btn btn-lime btn-sm">
+                    Get Started to Save Scans &amp; Export PDF
+                </a>
+            </div>
+
+            <div class="row g-4 mb-4 fl-reveal">
+                <div class="col-lg-5">
+                    <div class="fl-card p-3 h-100 text-center">
+                        <img src="{{ result.preview_data_url }}" alt="{{ result.classification.fruit_name }}" class="scanner-media-box mb-2">
+                        <div class="small text-muted">
+                            {% if result.is_annotated %}YOLOv8 Annotated Preview{% else %}Uploaded / Captured Image{% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 d-grid gap-4">
+                    <div class="fl-card p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="section-heading mb-0">A. Fruit Identification</h5>
+                            <span class="badge bg-success fs-6">{{ result.classification.fruit_confidence_pct }}% Confidence</span>
+                        </div>
+                        <div class="fs-3 fw-bold mb-2">{{ result.classification.fruit_name }}</div>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            {% for fname, pct in result.fruit_probs_top %}
+                                <span class="badge bg-light text-dark border">{{ fname }}: {{ pct }}%</span>
+                            {% endfor %}
+                        </div>
+                        <div class="p-2 rounded bg-light border small">
+                            <strong>YOLOv8 Object Detection:</strong> {{ result.yolo.message }}
+                        </div>
+                    </div>
+
+                    <div class="fl-card p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="section-heading mb-0">B. Ripeness Analysis</h5>
+                            <span class="badge bg-warning text-dark fs-6">{{ result.classification.ripeness_confidence_pct }}% Confidence</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge-stage stage-{{ result.classification.ripeness|lower }} fs-6">{{ result.classification.ripeness }}</span>
+                            <span class="fw-semibold">{{ result.classification.freshness }}</span>
+                        </div>
+                        {% if result.ripeness_info.meaning %}
+                            <p class="small text-muted mb-2">{{ result.ripeness_info.meaning }}</p>
+                        {% endif %}
+                        <div class="row g-2 mt-2">
+                            {% for stg, pct in result.classification.stage_probabilities.items %}
+                                <div class="col-6 col-sm">
+                                    <div class="small text-muted">{{ stg }}</div>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-success" style="width: {{ pct }}%;"></div>
+                                    </div>
+                                    <div class="small fw-semibold">{{ pct }}%</div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 fl-reveal">
+                <div class="col-lg-6">
+                    <div class="fl-card p-4 h-100">
+                        <h5 class="section-heading mb-3">C. Visible Surface Condition</h5>
+                        <ul class="small mb-2">
+                            {% for obs in result.surface.observations %}
+                                <li>{{ obs }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="alert alert-light border small mb-0">
+                            Camera images show surface appearance only — they cannot detect internal rot, smell, taste, or food safety.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="fl-card p-4 h-100">
+                        <h5 class="section-heading mb-3">D. Reference Nutrition (per 100 g)</h5>
+                        {% if result.nutrition %}
+                            <div class="row g-2 small mb-2">
+                                <div class="col-4"><div class="p-2 bg-light rounded border">Calories<br><strong>{{ result.nutrition.calories_kcal }} kcal</strong></div></div>
+                                <div class="col-4"><div class="p-2 bg-light rounded border">Carbs<br><strong>{{ result.nutrition.carbohydrates_g }} g</strong></div></div>
+                                <div class="col-4"><div class="p-2 bg-light rounded border">Protein<br><strong>{{ result.nutrition.protein_g }} g</strong></div></div>
+                                <div class="col-4"><div class="p-2 bg-light rounded border">Fat<br><strong>{{ result.nutrition.fat_g }} g</strong></div></div>
+                                <div class="col-4"><div class="p-2 bg-light rounded border">Fiber<br><strong>{{ result.nutrition.fiber_g }} g</strong></div></div>
+                                <div class="col-4"><div class="p-2 bg-light rounded border">Vitamin C<br><strong>{{ result.nutrition.vitamin_c_mg }} mg</strong></div></div>
+                            </div>
+                            <div class="small text-muted">{{ result.nutrition.source }} (reference values, not measured from photo).</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="fl-card p-4">
+                        <h5 class="section-heading mb-2">E &amp; F. Approximate Shelf-Life Forecast &amp; Recommended Actions</h5>
+                        <div class="fs-5 fw-bold text-success mb-1">{{ result.shelf_life.range_text }}</div>
+                        <p class="small mb-2">{{ result.shelf_life.summary }}</p>
+                        <ul class="small mb-2">
+                            {% for rec in result.shelf_life.recommendations %}
+                                <li>{{ rec }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="alert alert-warning small mb-0 py-2">
+                            <strong>Disclaimer:</strong> Approximate storage estimate only — not an exact expiry date or food-safety determination.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const imageInput = document.getElementById('fruitImage');
+    const dropZone = document.getElementById('dropZone');
+    const scanStage = document.getElementById('scanStage');
+    const preview = document.getElementById('preview');
+    const emptyPreview = document.getElementById('emptyPreview');
+    const retakeBtn = document.getElementById('retakeBtn');
+    const removeBtn = document.getElementById('removeBtn');
+
+    const video = document.getElementById('camera');
+    const canvas = document.getElementById('canvas');
+    const cameraFacing = document.getElementById('cameraFacing');
+    const startBtn = document.getElementById('startCamera');
+    const captureBtn = document.getElementById('capture');
+    const stopBtn = document.getElementById('stopCamera');
+    const cameraMsg = document.getElementById('cameraMessage');
+
+    const form = document.getElementById('scanForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const submitText = document.getElementById('submitText');
+
+    let stream = null;
+    let capturedFile = null;
+    let previewUrl = null;
+
+    function setPreviewFile(file, isCaptured) {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        preview.classList.remove('d-none');
+        emptyPreview.classList.add('d-none');
+        removeBtn.classList.remove('d-none');
+        retakeBtn.classList.toggle('d-none', !isCaptured);
+    }
+
+    function clearSelection() {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        capturedFile = null;
+        imageInput.value = '';
+        preview.src = '';
+        preview.classList.add('d-none');
+        emptyPreview.classList.remove('d-none');
+        retakeBtn.classList.add('d-none');
+        removeBtn.classList.add('d-none');
+        scanStage.classList.remove('analyzing');
+    }
+
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+        capturedFile = null;
+        if (!file) { clearSelection(); return; }
+        if (!file.type.startsWith('image/')) {
+            cameraMsg.textContent = 'Unsupported file type. Please choose a JPG, PNG, or WEBP image.';
+            clearSelection();
+            return;
+        }
+        setPreviewFile(file, false);
+    });
+
+    ['dragenter', 'dragover'].forEach(ev => {
+        dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+        dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('dragover'); });
+    });
+    dropZone.addEventListener('drop', function (e) {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+            const dt = new DataTransfer();
+            dt.items.add(files[0]);
+            imageInput.files = dt.files;
+            imageInput.dispatchEvent(new Event('change'));
+        }
+    });
+
+    async function startCameraStream() {
+        stopCamera();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            cameraMsg.textContent = 'Camera API is unavailable here. Please upload an image file instead.';
+            return;
+        }
+        try {
+            const facing = cameraFacing.value || 'environment';
+            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing } } });
+            video.srcObject = stream;
+            video.classList.remove('d-none');
+            startBtn.disabled = true;
+            captureBtn.disabled = false;
+            stopBtn.disabled = false;
+            cameraMsg.textContent = 'Camera active. Frame the fruit clearly and click Capture Photo.';
+        } catch (err) {
+            cameraMsg.textContent = 'Camera permission denied or unavailable (' + err.name + '). Please upload an image instead.';
+        }
+    }
+
+    function stopCamera() {
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+        video.srcObject = null;
+        video.classList.add('d-none');
+        startBtn.disabled = false;
+        captureBtn.disabled = true;
+        stopBtn.disabled = true;
+    }
+
+    startBtn.addEventListener('click', startCameraStream);
+    cameraFacing.addEventListener('change', function () { if (stream) startCameraStream(); });
+
+    captureBtn.addEventListener('click', function () {
+        if (!video.videoWidth || !video.videoHeight) {
+            cameraMsg.textContent = 'Camera frame not ready yet. Please wait a second.';
+            return;
+        }
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(function (blob) {
+            if (!blob) { cameraMsg.textContent = 'Could not capture frame.'; return; }
+            capturedFile = new File([blob], 'guest_capture.jpg', { type: 'image/jpeg' });
+            imageInput.value = '';
+            setPreviewFile(capturedFile, true);
+            cameraMsg.textContent = 'Photo captured! Click "Analyze Fruit as Guest" or Retake.';
+        }, 'image/jpeg', 0.92);
+    });
+
+    stopBtn.addEventListener('click', function () {
+        stopCamera();
+        cameraMsg.textContent = 'Camera stopped.';
+    });
+
+    retakeBtn.addEventListener('click', function () {
+        clearSelection();
+        startCameraStream();
+    });
+
+    removeBtn.addEventListener('click', clearSelection);
+
+    form.addEventListener('submit', function (event) {
+        if (capturedFile) {
+            const dt = new DataTransfer();
+            dt.items.add(capturedFile);
+            imageInput.files = dt.files;
+        }
+        if (!imageInput.files || !imageInput.files.length) {
+            event.preventDefault();
+            cameraMsg.textContent = 'Please upload or capture a fruit image before running analysis.';
+            return;
+        }
+        stopCamera();
+        scanStage.classList.add('analyzing');
+        submitBtn.disabled = true;
+        submitSpinner.classList.remove('d-none');
+        submitText.textContent = 'Scanning image...';
+    });
+
+    window.addEventListener('beforeunload', stopCamera);
+})();
+</script>
+{% endblock %}
