@@ -79,7 +79,15 @@ def _load_model_and_labels():
 
         try:
             _ensure_writable_keras_home()
+            os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
+            os.environ.setdefault('TF_ENABLE_ONEDNN_OPTS', '0')
+            os.environ.setdefault('OMP_NUM_THREADS', '1')
             import tensorflow as tf
+            try:
+                tf.config.threading.set_intra_op_parallelism_threads(1)
+                tf.config.threading.set_inter_op_parallelism_threads(1)
+            except Exception:
+                pass
 
             with open(labels_path, 'r', encoding='utf-8') as f:
                 labels = json.load(f)

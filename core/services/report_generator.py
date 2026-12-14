@@ -3,15 +3,16 @@
 import io
 import textwrap
 from pathlib import Path
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from matplotlib.backends.backend_pdf import PdfPages
 from PIL import Image, ImageOps
 
 
 def generate_scan_pdf_report(scan) -> bytes:
     """Render a clean A4 PDF report for a FruitScan and return raw PDF bytes."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+
     buffer = io.BytesIO()
     detail = getattr(scan, 'detail', None)
     nutrition = (detail.nutrition_reference if detail else None) or {}
