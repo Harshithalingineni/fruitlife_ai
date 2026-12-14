@@ -1,6 +1,7 @@
 Django>=5.2,<6.0
 gunicorn>=22.0.0
 whitenoise>=6.7.0
+psycopg[binary]>=3.2.0
 tensorflow-cpu>=2.20.0
 numpy>=2.0.0
 pandas>=2.2.0
