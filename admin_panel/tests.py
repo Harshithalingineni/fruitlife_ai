@@ -1,4 +1,8 @@
+import os
+from unittest.mock import patch
+
 from django.contrib.auth.models import User
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -74,3 +78,15 @@ class AdminPanelAuthorizationTests(TestCase):
             'password': 'StrongPass!123',
         })
         self.assertRedirects(staff_resp, reverse('admin_panel:dashboard'))
+
+    def test_ensure_superuser_management_command(self):
+        with patch.dict(os.environ, {
+            'DJANGO_SUPERUSER_USERNAME': 'render_admin',
+            'DJANGO_SUPERUSER_EMAIL': 'render_admin@example.com',
+            'DJANGO_SUPERUSER_PASSWORD': 'RenderAdmin!Pass123',
+        }):
+            call_command('ensure_superuser')
+            call_command('ensure_superuser')  # Idempotent on second call
+        u = User.objects.get(username='render_admin')
+        self.assertTrue(u.is_staff)
+        self.assertTrue(u.is_superuser)
