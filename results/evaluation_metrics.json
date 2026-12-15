@@ -1,7 +1,7 @@
 {
-    "fruit_accuracy": 0.9956331877729258,
-    "stage_accuracy": 0.9039301310043668,
-    "total_test_images": 229,
+    "fruit_accuracy": 0.9963768115942029,
+    "stage_accuracy": 0.8804347826086957,
+    "total_test_images": 276,
     "fruit_classes": [
         "Dragon_Fruit",
         "Grape",
@@ -22,47 +22,47 @@
     ],
     "stage_classification_report": {
         "Unripe": {
-            "precision": 0.9795918367346939,
+            "precision": 0.9206349206349206,
             "recall": 1.0,
-            "f1-score": 0.9896907216494846,
-            "support": 48.0
+            "f1-score": 0.9586776859504132,
+            "support": 58.0
         },
         "Turning": {
-            "precision": 0.9069767441860465,
-            "recall": 0.8666666666666667,
-            "f1-score": 0.8863636363636364,
-            "support": 45.0
+            "precision": 0.9166666666666666,
+            "recall": 0.8148148148148148,
+            "f1-score": 0.8627450980392157,
+            "support": 54.0
         },
         "Ripe": {
-            "precision": 0.9302325581395349,
-            "recall": 0.8695652173913043,
-            "f1-score": 0.898876404494382,
-            "support": 46.0
+            "precision": 0.9215686274509803,
+            "recall": 0.8392857142857143,
+            "f1-score": 0.8785046728971962,
+            "support": 56.0
         },
         "Overripe": {
-            "precision": 0.7777777777777778,
-            "recall": 0.9333333333333333,
-            "f1-score": 0.8484848484848485,
-            "support": 45.0
+            "precision": 0.7868852459016393,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8347826086956521,
+            "support": 54.0
         },
         "Spoiled": {
-            "precision": 0.95,
-            "recall": 0.8444444444444444,
-            "f1-score": 0.8941176470588236,
-            "support": 45.0
+            "precision": 0.8679245283018868,
+            "recall": 0.8518518518518519,
+            "f1-score": 0.8598130841121495,
+            "support": 54.0
         },
-        "accuracy": 0.9039301310043668,
+        "accuracy": 0.8804347826086957,
         "macro avg": {
-            "precision": 0.9089157833676106,
-            "recall": 0.9028019323671497,
-            "f1-score": 0.903506651610235,
-            "support": 229.0
+            "precision": 0.8827359977912188,
+            "recall": 0.878968253968254,
+            "f1-score": 0.8789046299389254,
+            "support": 276.0
         },
         "weighted avg": {
-            "precision": 0.9099347568823406,
-            "recall": 0.9039301310043668,
-            "f1-score": 0.9046154811429943,
-            "support": 229.0
+            "precision": 0.8835666534096764,
+            "recall": 0.8804347826086957,
+            "f1-score": 0.8800578629460359,
+            "support": 276.0
         }
     }
 }

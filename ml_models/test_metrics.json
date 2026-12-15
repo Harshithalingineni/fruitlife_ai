@@ -1,7 +1,7 @@
 {
-    "fruit_output_accuracy": 0.9956331849098206,
-    "fruit_output_loss": 0.005992520600557327,
-    "loss": 0.395111083984375,
-    "stage_output_accuracy": 0.8777292370796204,
-    "stage_output_loss": 0.2637713849544525
+    "fruit_output_accuracy": 0.9963768124580383,
+    "fruit_output_loss": 0.0046697212383151054,
+    "loss": 0.4925539195537567,
+    "stage_output_accuracy": 0.8804348111152649,
+    "stage_output_loss": 0.3365631401538849
 }

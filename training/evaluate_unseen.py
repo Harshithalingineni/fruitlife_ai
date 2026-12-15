@@ -106,7 +106,7 @@ def main():
     print('Ripeness Confusion Matrix (rows=actual, cols=predicted):')
     print(np.array(cm))
     print(
-        '\nNote: Internal test split accuracy (99.56% fruit, 90.39% ripeness on 229 images) '
+        '\nNote: Internal test split accuracy (99.64% fruit, 88.04% ripeness on 276 images) '
         'does not guarantee equivalent performance on phone-camera or unseen-source images.'
     )
 

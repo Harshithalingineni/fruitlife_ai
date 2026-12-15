@@ -91,8 +91,8 @@ def calibrate_thresholds() -> dict:
         all_val_sub_sims.extend(sims.tolist())
         p05 = float(np.percentile(sims, 5))
         smin = float(sims.min())
-        # Keep tight threshold calibrated from validation distribution (never below 0.56)
-        per_fruit_sub_thresholds[fruit] = round(max(0.56, min(0.75, (smin + p05) / 2.0)), 4)
+        # Keep balanced threshold calibrated from validation distribution (cap at 0.66 so real/AI photos on varied backgrounds pass)
+        per_fruit_sub_thresholds[fruit] = round(max(0.56, min(0.66, (smin + p05) / 2.0)), 4)
 
     conf_p01 = float(np.percentile(val_max_conf, 1))
     sim_p01 = float(np.percentile(val_max_sim, 1))

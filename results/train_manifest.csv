@@ -1,7 +1,4 @@
 path,fruit,stage,fruit_id,stage_id
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_28.jpg,Dragon_Fruit,Overripe,0,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_09.jpg,Dragon_Fruit,Overripe,0,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_02.jpg,Dragon_Fruit,Overripe,0,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_10.jpg,Dragon_Fruit,Overripe,0,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_14.jpg,Dragon_Fruit,Overripe,0,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_17.jpg,Dragon_Fruit,Overripe,0,3
@@ -20,10 +17,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dr
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_12.jpg,Dragon_Fruit,Overripe,0,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_04.jpg,Dragon_Fruit,Overripe,0,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Overripe\overripe_dragonfruit_29.jpg,Dragon_Fruit,Overripe,0,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_22.jpg,Dragon_Fruit,Ripe,0,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_23.jpg,Dragon_Fruit,Ripe,0,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_09.jpg,Dragon_Fruit,Ripe,0,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_30.jpg,Dragon_Fruit,Ripe,0,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_15.jpg,Dragon_Fruit,Ripe,0,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_12.jpg,Dragon_Fruit,Ripe,0,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_10.jpg,Dragon_Fruit,Ripe,0,2
@@ -48,9 +41,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fru
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_25.jpg,Dragon_Fruit,Ripe,0,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\dragonfruit_cut_04.png,Dragon_Fruit,Ripe,0,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Ripe\ripe_dragon_fruit_19.jpg,Dragon_Fruit,Ripe,0,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_28.jpg,Dragon_Fruit,Spoiled,0,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_09.jpg,Dragon_Fruit,Spoiled,0,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_02.jpg,Dragon_Fruit,Spoiled,0,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_10.jpg,Dragon_Fruit,Spoiled,0,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_14.jpg,Dragon_Fruit,Spoiled,0,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_17.jpg,Dragon_Fruit,Spoiled,0,4
@@ -69,9 +59,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_drag
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_12.jpg,Dragon_Fruit,Spoiled,0,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_04.jpg,Dragon_Fruit,Spoiled,0,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Spoiled\spoiled_dragonfruit_29.jpg,Dragon_Fruit,Spoiled,0,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_28_pair_pink_rot228.jpg,Dragon_Fruit,Turning,0,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_09_white_flesh_halved_rot132.jpg,Dragon_Fruit,Turning,0,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_02_whole_pink_rot060.jpg,Dragon_Fruit,Turning,0,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_10_white_flesh_halved_rot192.jpg,Dragon_Fruit,Turning,0,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_14_red_flesh_halved_rot084.jpg,Dragon_Fruit,Turning,0,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_17_red_flesh_halved_rot264.jpg,Dragon_Fruit,Turning,0,1
@@ -90,9 +77,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_12_white_flesh_halved_rot312.jpg,Dragon_Fruit,Turning,0,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_04_whole_pink_rot180.jpg,Dragon_Fruit,Turning,0,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Turning\dragon_fruit_29_pair_pink_rot288.jpg,Dragon_Fruit,Turning,0,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_28.jpg,Dragon_Fruit,Unripe,0,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_09.jpg,Dragon_Fruit,Unripe,0,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_02.jpg,Dragon_Fruit,Unripe,0,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_10.jpg,Dragon_Fruit,Unripe,0,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_14.jpg,Dragon_Fruit,Unripe,0,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_17.jpg,Dragon_Fruit,Unripe,0,0
@@ -111,9 +95,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragon
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_12.jpg,Dragon_Fruit,Unripe,0,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_04.jpg,Dragon_Fruit,Unripe,0,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Dragon_Fruit\Unripe\unripe_dragonfruit_29.jpg,Dragon_Fruit,Unripe,0,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_28.jpg,Grape,Overripe,1,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_09.jpg,Grape,Overripe,1,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_02.jpg,Grape,Overripe,1,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_10.jpg,Grape,Overripe,1,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_14.jpg,Grape,Overripe,1,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_17.jpg,Grape,Overripe,1,3
@@ -132,9 +113,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_gr
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_12.jpg,Grape,Overripe,1,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_04.jpg,Grape,Overripe,1,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Overripe\overripe_purple_grapes_29.jpg,Grape,Overripe,1,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_28.jpg,Grape,Ripe,1,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_09.jpg,Grape,Ripe,1,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_02.jpg,Grape,Ripe,1,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_10.jpg,Grape,Ripe,1,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_14.jpg,Grape,Ripe,1,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_17.jpg,Grape,Ripe,1,2
@@ -153,9 +131,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_05.
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_12.jpg,Grape,Ripe,1,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_04.jpg,Grape,Ripe,1,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Ripe\ripe_purple_grapes_29.jpg,Grape,Ripe,1,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_28.jpg,Grape,Spoiled,1,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_09.jpg,Grape,Spoiled,1,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_02.jpg,Grape,Spoiled,1,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_10.jpg,Grape,Spoiled,1,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_14.jpg,Grape,Spoiled,1,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_17.jpg,Grape,Spoiled,1,4
@@ -174,9 +149,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grap
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_12.jpg,Grape,Spoiled,1,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_04.jpg,Grape,Spoiled,1,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Spoiled\spoiled_purple_grapes_29.jpg,Grape,Spoiled,1,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_28.jpg,Grape,Turning,1,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_09.jpg,Grape,Turning,1,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_02.jpg,Grape,Turning,1,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_10.jpg,Grape,Turning,1,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_14.jpg,Grape,Turning,1,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_17.jpg,Grape,Turning,1,1
@@ -195,9 +167,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_g
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_12.jpg,Grape,Turning,1,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_04.jpg,Grape,Turning,1,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Turning\transition_purple_grapes_29.jpg,Grape,Turning,1,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_28.jpg,Grape,Unripe,1,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_09.jpg,Grape,Unripe,1,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_02.jpg,Grape,Unripe,1,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_10.jpg,Grape,Unripe,1,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_14.jpg,Grape,Unripe,1,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_17.jpg,Grape,Unripe,1,0
@@ -216,9 +185,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_12.jpg,Grape,Unripe,1,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_04.jpg,Grape,Unripe,1,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Grape\Unripe\unripe_green_grapes_29.jpg,Grape,Unripe,1,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_28.jpg,Orange,Overripe,2,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_09.jpg,Orange,Overripe,2,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_02.jpg,Orange,Overripe,2,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_10.jpg,Orange,Overripe,2,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_14.jpg,Orange,Overripe,2,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_17.jpg,Orange,Overripe,2,3
@@ -237,9 +203,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_12.jpg,Orange,Overripe,2,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_04.jpg,Orange,Overripe,2,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Overripe\overripe_orange_29.jpg,Orange,Overripe,2,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_28.jpg,Orange,Ripe,2,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_09.jpg,Orange,Ripe,2,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_02.jpg,Orange,Ripe,2,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_10.jpg,Orange,Ripe,2,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_14.jpg,Orange,Ripe,2,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_17.jpg,Orange,Ripe,2,2
@@ -258,9 +221,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_05.jpg,Or
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_12.jpg,Orange,Ripe,2,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_04.jpg,Orange,Ripe,2,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Ripe\ripe_orange_29.jpg,Orange,Ripe,2,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_28.jpg,Orange,Spoiled,2,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_09.jpg,Orange,Spoiled,2,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_02.jpg,Orange,Spoiled,2,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_10.jpg,Orange,Spoiled,2,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_14.jpg,Orange,Spoiled,2,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_17.jpg,Orange,Spoiled,2,4
@@ -279,9 +239,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_05.
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_12.jpg,Orange,Spoiled,2,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_04.jpg,Orange,Spoiled,2,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Spoiled\spoiled_orange_29.jpg,Orange,Spoiled,2,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_28.jpg,Orange,Turning,2,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_09.jpg,Orange,Turning,2,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_02.jpg,Orange,Turning,2,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_10.jpg,Orange,Turning,2,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_14.jpg,Orange,Turning,2,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_17.jpg,Orange,Turning,2,1
@@ -300,9 +257,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_12.jpg,Orange,Turning,2,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_04.jpg,Orange,Turning,2,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Turning\transition_orange_29.jpg,Orange,Turning,2,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_28.jpg,Orange,Unripe,2,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_09.jpg,Orange,Unripe,2,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_02.jpg,Orange,Unripe,2,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_10.jpg,Orange,Unripe,2,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_14.jpg,Orange,Unripe,2,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_17.jpg,Orange,Unripe,2,0
@@ -321,9 +275,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_05.jp
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_12.jpg,Orange,Unripe,2,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_04.jpg,Orange,Unripe,2,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Orange\Unripe\unripe_orange_29.jpg,Orange,Unripe,2,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_28.jpg,Strawberry,Overripe,3,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_09.jpg,Strawberry,Overripe,3,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_02.jpg,Strawberry,Overripe,3,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_10.jpg,Strawberry,Overripe,3,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_14.jpg,Strawberry,Overripe,3,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_17.jpg,Strawberry,Overripe,3,3
@@ -342,9 +293,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_stra
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_12.jpg,Strawberry,Overripe,3,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_04.jpg,Strawberry,Overripe,3,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Overripe\overripe_strawberry_29.jpg,Strawberry,Overripe,3,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_28.jpg,Strawberry,Ripe,3,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_09.jpg,Strawberry,Ripe,3,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_02.jpg,Strawberry,Ripe,3,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_10.jpg,Strawberry,Ripe,3,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_14.jpg,Strawberry,Ripe,3,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_17.jpg,Strawberry,Ripe,3,2
@@ -363,9 +311,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_12.jpg,Strawberry,Ripe,3,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_04.jpg,Strawberry,Ripe,3,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Ripe\ripe_strawberry_29.jpg,Strawberry,Ripe,3,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_28.jpg,Strawberry,Spoiled,3,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_09.jpg,Strawberry,Spoiled,3,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_02.jpg,Strawberry,Spoiled,3,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_10.jpg,Strawberry,Spoiled,3,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_14.jpg,Strawberry,Spoiled,3,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_17.jpg,Strawberry,Spoiled,3,4
@@ -384,9 +329,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawb
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_12.jpg,Strawberry,Spoiled,3,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_04.jpg,Strawberry,Spoiled,3,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Spoiled\spoiled_strawberry_29.jpg,Strawberry,Spoiled,3,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_03.jpg,Strawberry,Turning,3,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_07.jpg,Strawberry,Turning,3,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_13.jpg,Strawberry,Turning,3,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_26.jpg,Strawberry,Turning,3,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_18.jpg,Strawberry,Turning,3,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_10.jpg,Strawberry,Turning,3,1
@@ -404,9 +346,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_st
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_06.jpg,Strawberry,Turning,3,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_25.jpg,Strawberry,Turning,3,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Turning\transformed_strawberry_23.jpg,Strawberry,Turning,3,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_28.jpg,Strawberry,Unripe,3,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_09.jpg,Strawberry,Unripe,3,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_02.jpg,Strawberry,Unripe,3,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_10.jpg,Strawberry,Unripe,3,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_14.jpg,Strawberry,Unripe,3,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_17.jpg,Strawberry,Unripe,3,0
@@ -425,9 +364,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawber
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_12.jpg,Strawberry,Unripe,3,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_04.jpg,Strawberry,Unripe,3,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\Strawberry\Unripe\unripe_strawberry_29.jpg,Strawberry,Unripe,3,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_28.jpg,apple,Overripe,4,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_09.jpg,apple,Overripe,4,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_02.jpg,apple,Overripe,4,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_10.jpg,apple,Overripe,4,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_14.jpg,apple,Overripe,4,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_17.jpg,apple,Overripe,4,3
@@ -446,9 +382,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_05.
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_12.jpg,apple,Overripe,4,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_04.jpg,apple,Overripe,4,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Overripe\apple_overripe_29.jpg,apple,Overripe,4,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_28.jpg,apple,Ripe,4,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_09.jpg,apple,Ripe,4,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_02.jpg,apple,Ripe,4,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_10.jpg,apple,Ripe,4,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_14.jpg,apple,Ripe,4,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_17.jpg,apple,Ripe,4,2
@@ -467,9 +400,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_05.jpg,appl
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_12.jpg,apple,Ripe,4,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_04.jpg,apple,Ripe,4,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Ripe\apple_ripe_29.jpg,apple,Ripe,4,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_28.jpg,apple,Spoiled,4,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_09.jpg,apple,Spoiled,4,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_02 (2).jpg,apple,Spoiled,4,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_10.jpg,apple,Spoiled,4,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_14.jpg,apple,Spoiled,4,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_17.jpg,apple,Spoiled,4,4
@@ -488,9 +418,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_05.jp
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_12.jpg,apple,Spoiled,4,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_04.jpg,apple,Spoiled,4,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Spoiled\apple_spoiled_29.jpg,apple,Spoiled,4,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_28.jpg,apple,Turning,4,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_09.jpg,apple,Turning,4,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_02.jpg,apple,Turning,4,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_10.jpg,apple,Turning,4,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_14.jpg,apple,Turning,4,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_17.jpg,apple,Turning,4,1
@@ -509,9 +436,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_05.
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_12.jpg,apple,Turning,4,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_04.jpg,apple,Turning,4,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Turning\apple_transform_29.jpg,apple,Turning,4,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_28.jpg,apple,Unripe,4,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_09.jpg,apple,Unripe,4,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_02.jpg,apple,Unripe,4,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_10.jpg,apple,Unripe,4,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_14.jpg,apple,Unripe,4,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_17.jpg,apple,Unripe,4,0
@@ -530,9 +454,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_05.jpg,
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_12.jpg,apple,Unripe,4,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_04.jpg,apple,Unripe,4,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\apple\Unripe\apple_unripe_29.jpg,apple,Unripe,4,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_28.jpg,banana,Overripe,5,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_09.jpg,banana,Overripe,5,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_02.jpg,banana,Overripe,5,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_10.jpg,banana,Overripe,5,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_14.jpg,banana,Overripe,5,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_17.jpg,banana,Overripe,5,3
@@ -551,9 +472,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_12.jpg,banana,Overripe,5,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_04.jpg,banana,Overripe,5,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Overripe\banana_overripe_29.jpg,banana,Overripe,5,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_28.jpg,banana,Ripe,5,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_09.jpg,banana,Ripe,5,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_02.jpg,banana,Ripe,5,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_10.jpg,banana,Ripe,5,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_14.jpg,banana,Ripe,5,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_17.jpg,banana,Ripe,5,2
@@ -572,9 +490,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_05.jpg,ba
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_12.jpg,banana,Ripe,5,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_04.jpg,banana,Ripe,5,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Ripe\banana_ripe_29.jpg,banana,Ripe,5,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_28.jpg,banana,Spoiled,5,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_09.jpg,banana,Spoiled,5,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_02.jpg,banana,Spoiled,5,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_10.jpg,banana,Spoiled,5,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_14.jpg,banana,Spoiled,5,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_17.jpg,banana,Spoiled,5,4
@@ -593,9 +508,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_05.
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_12.jpg,banana,Spoiled,5,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_04.jpg,banana,Spoiled,5,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Spoiled\banana_spoiled_29.jpg,banana,Spoiled,5,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_28.jpg,banana,Turning,5,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_09.jpg,banana,Turning,5,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_02.jpg,banana,Turning,5,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_10.jpg,banana,Turning,5,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_14.jpg,banana,Turning,5,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_17.jpg,banana,Turning,5,1
@@ -614,11 +526,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_12.jpg,banana,Turning,5,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_04.jpg,banana,Turning,5,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Turning\banana_transform_29.jpg,banana,Turning,5,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_14.jpg,banana,Unripe,5,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_12.jpg,banana,Unripe,5,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_23.jpg,banana,Unripe,5,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_08.jpg,banana,Unripe,5,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_04.jpg,banana,Unripe,5,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_10_e6352d.jpg,banana,Unripe,5,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_22.jpg,banana,Unripe,5,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_16_e4e5ea.jpg,banana,Unripe,5,0
@@ -649,9 +556,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_10.jp
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_02_26fc9e.jpg,banana,Unripe,5,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_17_a2455d.jpg,banana,Unripe,5,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\banana\Unripe\banana_unripe_12_995e98.jpg,banana,Unripe,5,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_28.jpg,custered apple,Overripe,6,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_09.jpg,custered apple,Overripe,6,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_02.jpg,custered apple,Overripe,6,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_10.jpg,custered apple,Overripe,6,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_14.jpg,custered apple,Overripe,6,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_17.jpg,custered apple,Overripe,6,3
@@ -670,9 +574,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_12.jpg,custered apple,Overripe,6,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_04.jpg,custered apple,Overripe,6,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Overripe\overripe_custard_apple_29.jpg,custered apple,Overripe,6,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_28.jpg,custered apple,Ripe,6,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_09.jpg,custered apple,Ripe,6,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_02.jpg,custered apple,Ripe,6,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_10.jpg,custered apple,Ripe,6,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_14.jpg,custered apple,Ripe,6,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_17.jpg,custered apple,Ripe,6,2
@@ -691,9 +592,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_12.jpg,custered apple,Ripe,6,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_04.jpg,custered apple,Ripe,6,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Ripe\ripe_custard_apple_29.jpg,custered apple,Ripe,6,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_28.jpg,custered apple,Spoiled,6,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_09.jpg,custered apple,Spoiled,6,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_02.jpg,custered apple,Spoiled,6,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_10.jpg,custered apple,Spoiled,6,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_14.jpg,custered apple,Spoiled,6,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_17.jpg,custered apple,Spoiled,6,4
@@ -712,9 +610,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_cu
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_12.jpg,custered apple,Spoiled,6,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_04.jpg,custered apple,Spoiled,6,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Spoiled\spoiled_custard_apple_29.jpg,custered apple,Spoiled,6,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_28.jpg,custered apple,Turning,6,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_09.jpg,custered apple,Turning,6,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_02.jpg,custered apple,Turning,6,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_10.jpg,custered apple,Turning,6,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_14.jpg,custered apple,Turning,6,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_17.jpg,custered apple,Turning,6,1
@@ -733,9 +628,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_ap
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_12.jpg,custered apple,Turning,6,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_04.jpg,custered apple,Turning,6,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Turning\custard_apple_transform_29.jpg,custered apple,Turning,6,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_28.jpg,custered apple,Unripe,6,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_09.jpg,custered apple,Unripe,6,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_02.jpg,custered apple,Unripe,6,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_10.jpg,custered apple,Unripe,6,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_14.jpg,custered apple,Unripe,6,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_17.jpg,custered apple,Unripe,6,0
@@ -754,9 +646,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_cust
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_12.jpg,custered apple,Unripe,6,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_04.jpg,custered apple,Unripe,6,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\custered apple\Unripe\unripe_custard_apple_29.jpg,custered apple,Unripe,6,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_28.jpg,mango,Overripe,7,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_09.jpg,mango,Overripe,7,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_02.jpg,mango,Overripe,7,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_10.jpg,mango,Overripe,7,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_14.jpg,mango,Overripe,7,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_17.jpg,mango,Overripe,7,3
@@ -775,9 +664,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_05.
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_12.jpg,mango,Overripe,7,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_04.jpg,mango,Overripe,7,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Overripe\mango_overripe_29.jpg,mango,Overripe,7,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_28.jpg,mango,Ripe,7,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_09.jpg,mango,Ripe,7,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_02.jpg,mango,Ripe,7,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_10.jpg,mango,Ripe,7,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_14.jpg,mango,Ripe,7,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_17.jpg,mango,Ripe,7,2
@@ -796,9 +682,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_05.jpg,mang
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_12.jpg,mango,Ripe,7,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_04.jpg,mango,Ripe,7,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Ripe\mango_ripe_29.jpg,mango,Ripe,7,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_28.jpg,mango,Spoiled,7,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_09.jpg,mango,Spoiled,7,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_02.jpg,mango,Spoiled,7,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_10.jpg,mango,Spoiled,7,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_14.jpg,mango,Spoiled,7,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_17.jpg,mango,Spoiled,7,4
@@ -817,9 +700,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_05.jp
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_12.jpg,mango,Spoiled,7,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_04.jpg,mango,Spoiled,7,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Spoiled\mango_spoiled_29.jpg,mango,Spoiled,7,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_28.jpg,mango,Turning,7,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_09.jpg,mango,Turning,7,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_02.jpg,mango,Turning,7,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_10.jpg,mango,Turning,7,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_14.jpg,mango,Turning,7,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_17.jpg,mango,Turning,7,1
@@ -838,9 +718,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_05.
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_12.jpg,mango,Turning,7,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_04.jpg,mango,Turning,7,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Turning\mango_transform_29.jpg,mango,Turning,7,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_28.jpg,mango,Unripe,7,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_09.jpg,mango,Unripe,7,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_02.jpg,mango,Unripe,7,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_10.jpg,mango,Unripe,7,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_14.jpg,mango,Unripe,7,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_17.jpg,mango,Unripe,7,0
@@ -859,9 +736,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_05.jpg,
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_12.jpg,mango,Unripe,7,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_04.jpg,mango,Unripe,7,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\mango\Unripe\mango_unripe_29.jpg,mango,Unripe,7,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_28.jpg,pine apple,Overripe,8,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_09.jpg,pine apple,Overripe,8,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_02.jpg,pine apple,Overripe,8,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_10.jpg,pine apple,Overripe,8,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_14.jpg,pine apple,Overripe,8,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_17.jpg,pine apple,Overripe,8,3
@@ -880,9 +754,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pine
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_12.jpg,pine apple,Overripe,8,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_04.jpg,pine apple,Overripe,8,3
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Overripe\overripe_pineapple_29.jpg,pine apple,Overripe,8,3
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_28.jpg,pine apple,Ripe,8,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_09.jpg,pine apple,Ripe,8,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_02.jpg,pine apple,Ripe,8,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_10.jpg,pine apple,Ripe,8,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_14.jpg,pine apple,Ripe,8,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_17.jpg,pine apple,Ripe,8,2
@@ -901,9 +772,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_05
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_12.jpg,pine apple,Ripe,8,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_04.jpg,pine apple,Ripe,8,2
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Ripe\ripe_pineapple_29.jpg,pine apple,Ripe,8,2
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_28.jpg,pine apple,Spoiled,8,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_09.jpg,pine apple,Spoiled,8,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_02.jpg,pine apple,Spoiled,8,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_10.jpg,pine apple,Spoiled,8,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_14.jpg,pine apple,Spoiled,8,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_17.jpg,pine apple,Spoiled,8,4
@@ -922,9 +790,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineap
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_12.jpg,pine apple,Spoiled,8,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_04.jpg,pine apple,Spoiled,8,4
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Spoiled\spoiled_pineapple_29.jpg,pine apple,Spoiled,8,4
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_28.jpg,pine apple,Turning,8,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_09.jpg,pine apple,Turning,8,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_02.jpg,pine apple,Turning,8,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_10.jpg,pine apple,Turning,8,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_14.jpg,pine apple,Turning,8,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_17.jpg,pine apple,Turning,8,1
@@ -943,9 +808,6 @@ C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_tran
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_12.jpg,pine apple,Turning,8,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_04.jpg,pine apple,Turning,8,1
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Turning\pineapple_transform_29.jpg,pine apple,Turning,8,1
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Unripe\unripe_pineapple_28.jpg,pine apple,Unripe,8,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Unripe\unripe_pineapple_09.jpg,pine apple,Unripe,8,0
-C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Unripe\unripe_pineapple_02.jpg,pine apple,Unripe,8,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Unripe\unripe_pineapple_10.jpg,pine apple,Unripe,8,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Unripe\unripe_pineapple_14.jpg,pine apple,Unripe,8,0
 C:\fruitlife_ai\FruitLifeAI\dataset\raw_images\pine apple\Unripe\unripe_pineapple_17.jpg,pine apple,Unripe,8,0
