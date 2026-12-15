@@ -78,7 +78,7 @@ def _load_gate_artifacts():
 
 
 def check_supported_fruit(image_source) -> dict:
-    """Evaluate whether an image belongs to the 10 supported fruits or is Unknown."""
+    """Evaluate whether an image belongs to the supported fruits or is Unknown."""
     model, labels, feat_model, bin_model, cal = _load_gate_artifacts()
 
     try:

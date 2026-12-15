@@ -95,7 +95,7 @@ def generate_assistant_reply(message: str, scan=None, inventory_items=None) -> d
         if 'yolo' in q:
             return {
                 'reply': (
-                    'FruitLife AI uses a MobileNetV2 classifier for 10 fruit types and 5 ripeness stages. '
+                    f'FruitLife AI uses a MobileNetV2 classifier for {len(DISPLAY_FRUIT_CHOICES)} fruit types and 5 ripeness stages. '
                     'Optional YOLOv8 bounding-box detection activates automatically once trained weights '
                     '(ml_models/yolo_fruit.pt) are generated from a complete validated dataset.'
                 ),
@@ -219,7 +219,7 @@ def generate_assistant_reply(message: str, scan=None, inventory_items=None) -> d
         'reply': (
             'I cannot answer that from my local FruitLife AI knowledge base. '
             'I can help with ripeness stages, storage guidance, shelf-life estimates, reference nutrition per 100 g, '
-            'your own scans and inventory, and the 10 supported fruits: '
+            f'your own scans and inventory, and the {len(DISPLAY_FRUIT_CHOICES)} supported fruits: '
             + ', '.join(DISPLAY_FRUIT_CHOICES) + '.'
         ),
         'source': 'limitation',

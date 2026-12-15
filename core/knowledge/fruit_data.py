@@ -144,29 +144,6 @@ FRUIT_KNOWLEDGE = {
         'visible_deterioration': 'Wrinkled sticky berries, leaking juice, detached mushy fruit, or white/gray fuzzy mold.',
         'ethylene_note': 'Non-climacteric — grapes do not ripen sweeter after harvest.',
     },
-    'Kiwi': {
-        'nutrition_per_100g': {
-            'calories_kcal': 61,
-            'carbohydrates_g': 14.7,
-            'protein_g': 1.1,
-            'fat_g': 0.5,
-            'fiber_g': 3.0,
-            'vitamin_c_mg': 92.7,
-            'potassium_mg': 312,
-            'source': 'USDA FoodData Central reference (raw green kiwifruit, per 100 g)',
-        },
-        'shelf_life_days': {
-            'room_temp': {'Unripe': (4, 7), 'Turning': (2, 4), 'Ripe': (1, 3), 'Overripe': (0, 1), 'Spoiled': (0, 0)},
-            'cool_dry': {'Unripe': (5, 9), 'Turning': (3, 5), 'Ripe': (2, 4), 'Overripe': (1, 1), 'Spoiled': (0, 0)},
-            'refrigerated': {'Unripe': (14, 28), 'Turning': (10, 18), 'Ripe': (5, 10), 'Overripe': (1, 2), 'Spoiled': (0, 0)},
-            'paper_bag': {'Unripe': (2, 4), 'Turning': (1, 2), 'Ripe': (1, 2), 'Overripe': (0, 1), 'Spoiled': (0, 0)},
-        },
-        'storage_guide': 'Keep firm kiwis at room temperature to soften, then refrigerate ripe kiwis in a vented bag.',
-        'slow_ripening': 'Store unripe or just-ripe kiwis in the refrigerator away from apples and bananas.',
-        'browning_cause': 'Deepening skin darkness and wrinkling occur from moisture loss and enzymatic breakdown after peak ripeness.',
-        'visible_deterioration': 'Severely shriveled skin, collapsing soft spots, weeping juice, or fermented smell.',
-        'ethylene_note': 'Highly sensitive to ethylene — softens fast near apples or bananas.',
-    },
     'Mango': {
         'nutrition_per_100g': {
             'calories_kcal': 60,

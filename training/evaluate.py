@@ -1,266 +1,134 @@
+"""Evaluate the trained FruitLife AI MobileNetV2 model on results/test_manifest.csv.
+
+Generates:
+- results/evaluation_metrics.json
+- results/stage_confusion_matrix.png
+"""
 
 import json
+import os
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import tensorflow as tf
-import matplotlib.pyplot as plt
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-from pathlib import Path
-from sklearn.metrics import (
-    accuracy_score,
-    confusion_matrix,
-    classification_report
-)
-
-# Project paths
 BASE_DIR = Path(__file__).resolve().parents[1]
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
-MODEL_PATH = BASE_DIR / "ml_models" / "fruitlife_model.keras"
-LABELS_PATH = BASE_DIR / "ml_models" / "labels.json"
-TEST_PATH = BASE_DIR / "results" / "test_manifest.csv"
-RESULT_DIR = BASE_DIR / "results"
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+import django  # noqa: E402
+django.setup()
 
-IMAGE_SIZE = (224, 224)
-BATCH_SIZE = 32
+from core.services.classifier import _load_model_and_labels, preprocess_for_mobilenet  # noqa: E402
 
-# Check required files
-for file_path in [MODEL_PATH, LABELS_PATH, TEST_PATH]:
-    if not file_path.exists():
-        raise FileNotFoundError(f"Required file not found: {file_path}")
 
-RESULT_DIR.mkdir(parents=True, exist_ok=True)
+def evaluate_test_split():
+    """Run batch evaluation on results/test_manifest.csv and export metrics + confusion matrix."""
+    result_dir = BASE_DIR / 'results'
+    result_dir.mkdir(parents=True, exist_ok=True)
+    test_manifest = result_dir / 'test_manifest.csv'
+    if not test_manifest.is_file():
+        raise FileNotFoundError(f'Test manifest not found: {test_manifest}')
 
-# Load labels
-with open(LABELS_PATH, "r") as f:
-    labels = json.load(f)
+    df = pd.read_csv(test_manifest)
+    if df.empty:
+        raise ValueError('test_manifest.csv is empty.')
 
-fruit_names = labels["fruit_names"]
-stage_names = labels["stage_names"]
+    model, labels = _load_model_and_labels()
+    fruit_names = labels['fruit_names']
+    stage_names = labels['stage_names']
 
-print("Fruits:", fruit_names)
-print("Stages:", stage_names)
-
-# Load test data
-df = pd.read_csv(TEST_PATH)
-
-required_columns = ["path", "fruit", "stage"]
-
-for column in required_columns:
-    if column not in df.columns:
-        raise ValueError(f"Missing column in test manifest: {column}")
-
-print("\nTest images:", len(df))
-
-if df.empty:
-    raise ValueError("Test manifest contains no images.")
-
-# Check image paths
-missing_images = [
-    path for path in df["path"].astype(str)
-    if not Path(path).is_file()
-]
-
-if missing_images:
-    raise FileNotFoundError(
-        f"{len(missing_images)} test images are missing. "
-        f"First missing image: {missing_images[0]}"
+    batches = np.concatenate(
+        [preprocess_for_mobilenet(p) for p in df['path'].tolist()],
+        axis=0,
     )
+    preds = model.predict(batches, verbose=0, batch_size=32)
+    if isinstance(preds, dict):
+        fruit_probs = preds['fruit_output']
+        stage_probs = preds['stage_output']
+    else:
+        fruit_probs = preds[0]
+        stage_probs = preds[1]
 
-# Load model
-print("\nLoading model...")
+    y_pred_fruit_idx = np.argmax(fruit_probs, axis=1)
+    y_pred_stage_idx = np.argmax(stage_probs, axis=1)
 
-model = tf.keras.models.load_model(
-    MODEL_PATH,
-    compile=False
-)
+    y_true_fruit = df['fruit'].tolist()
+    y_true_stage = df['stage'].tolist()
+    y_pred_fruit = [fruit_names[int(i)] for i in y_pred_fruit_idx]
+    y_pred_stage = [stage_names[int(i)] for i in y_pred_stage_idx]
 
-# Image preprocessing
-def process_image(path):
-    image = tf.io.read_file(path)
+    fruit_acc = float(accuracy_score(y_true_fruit, y_pred_fruit))
+    stage_acc = float(accuracy_score(y_true_stage, y_pred_stage))
 
-    image = tf.io.decode_image(
-        image,
-        channels=3,
-        expand_animations=False
+    print(f'Evaluated {len(df)} test images.')
+    print(f'Fruit Accuracy: {fruit_acc * 100:.2f}%')
+    print(f'Stage Accuracy: {stage_acc * 100:.2f}%\n')
+    print('Fruit Classification Report:')
+    print(classification_report(y_true_fruit, y_pred_fruit, labels=fruit_names, zero_division=0))
+    print('Ripeness Stage Classification Report:')
+    stage_report = classification_report(
+        y_true_stage,
+        y_pred_stage,
+        labels=stage_names,
+        output_dict=True,
+        zero_division=0,
     )
+    print(classification_report(y_true_stage, y_pred_stage, labels=stage_names, zero_division=0))
 
-    image.set_shape([None, None, 3])
+    metrics_payload = {
+        'fruit_accuracy': fruit_acc,
+        'stage_accuracy': stage_acc,
+        'total_test_images': int(len(df)),
+        'fruit_classes': fruit_names,
+        'stage_classes': stage_names,
+        'stage_classification_report': stage_report,
+    }
+    metrics_path = result_dir / 'evaluation_metrics.json'
+    metrics_path.write_text(json.dumps(metrics_payload, indent=4), encoding='utf-8')
+    print(f'Saved evaluation metrics to: {metrics_path}')
 
-    image = tf.image.resize(image, IMAGE_SIZE)
+    cm = confusion_matrix(y_true_stage, y_pred_stage, labels=stage_names)
+    fig, ax = plt.subplots(figsize=(7.5, 6.2), dpi=150)
+    im = ax.imshow(cm, interpolation='nearest', cmap='YlGn')
+    fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    ax.set(
+        xticks=np.arange(len(stage_names)),
+        yticks=np.arange(len(stage_names)),
+        xticklabels=stage_names,
+        yticklabels=stage_names,
+        xlabel='Predicted Ripeness Stage',
+        ylabel='Actual Ripeness Stage',
+        title=f'Ripeness Stage Confusion Matrix (Test n={len(df)}, Acc={stage_acc * 100:.2f}%)',
+    )
+    plt.setp(ax.get_xticklabels(), rotation=30, ha='right', rotation_mode='anchor')
 
-    return image
+    thresh = cm.max() / 2.0 if cm.size else 0.0
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            ax.text(
+                j,
+                i,
+                format(int(cm[i, j]), 'd'),
+                ha='center',
+                va='center',
+                color='white' if cm[i, j] > thresh else '#1b4332',
+                fontsize=11,
+                fontweight='bold',
+            )
 
-# Create test dataset
-dataset = tf.data.Dataset.from_tensor_slices(
-    df["path"].astype(str).values
-)
+    fig.tight_layout()
+    cm_path = result_dir / 'stage_confusion_matrix.png'
+    fig.savefig(cm_path, bbox_inches='tight')
+    plt.close(fig)
+    print(f'Saved confusion matrix to: {cm_path}')
 
-dataset = dataset.map(
-    process_image,
-    num_parallel_calls=1
-)
 
-dataset = dataset.batch(BATCH_SIZE)
-
-# Predictions
-print("\nPredicting images...")
-
-predictions = model.predict(dataset, verbose=1)
-
-# Extract model outputs
-if isinstance(predictions, dict):
-    fruit_predictions = predictions["fruit_output"]
-    stage_predictions = predictions["stage_output"]
-
-else:
-    output_map = dict(zip(model.output_names, predictions))
-
-    fruit_predictions = output_map["fruit_output"]
-    stage_predictions = output_map["stage_output"]
-
-# Actual label mappings
-fruit_map = {
-    name: index
-    for index, name in enumerate(fruit_names)
-}
-
-stage_map = {
-    name: index
-    for index, name in enumerate(stage_names)
-}
-
-# Convert actual labels
-y_true_fruit = df["fruit"].map(fruit_map)
-y_true_stage = df["stage"].map(stage_map)
-
-# Check unknown labels
-if y_true_fruit.isna().any():
-    raise ValueError("Unknown fruit labels found in test manifest.")
-
-if y_true_stage.isna().any():
-    raise ValueError("Unknown stage labels found in test manifest.")
-
-y_true_fruit = y_true_fruit.to_numpy(dtype=int)
-y_true_stage = y_true_stage.to_numpy(dtype=int)
-
-# Predicted labels
-y_pred_fruit = np.argmax(fruit_predictions, axis=1)
-y_pred_stage = np.argmax(stage_predictions, axis=1)
-
-# Accuracy
-fruit_accuracy = accuracy_score(
-    y_true_fruit,
-    y_pred_fruit
-)
-
-stage_accuracy = accuracy_score(
-    y_true_stage,
-    y_pred_stage
-)
-
-print("\n========== ACCURACY ==========")
-
-print(f"Fruit Accuracy: {fruit_accuracy * 100:.2f}%")
-print(f"Ripeness Accuracy: {stage_accuracy * 100:.2f}%")
-
-# Fruit classification report
-print("\n========== FRUIT REPORT ==========")
-
-print(classification_report(
-    y_true_fruit,
-    y_pred_fruit,
-    labels=range(len(fruit_names)),
-    target_names=fruit_names,
-    zero_division=0
-))
-
-# Ripeness classification report
-print("\n========== RIPENESS REPORT ==========")
-
-print(classification_report(
-    y_true_stage,
-    y_pred_stage,
-    labels=range(len(stage_names)),
-    target_names=stage_names,
-    zero_division=0
-))
-
-# Ripeness confusion matrix
-# Use the original stage names and their correct indices.
-stage_order = stage_names.copy()
-
-stage_indices = list(range(len(stage_names)))
-
-cm = confusion_matrix(
-    y_true_stage,
-    y_pred_stage,
-    labels=stage_indices
-)
-
-print("\n========== CONFUSION MATRIX ==========")
-
-print("Stage order:", stage_order)
-print(cm)
-
-# Save confusion matrix image
-plt.figure(figsize=(9, 7))
-
-plt.imshow(cm, cmap="Blues")
-
-plt.title("FruitLife AI - Ripeness Confusion Matrix")
-plt.xlabel("Predicted Stage")
-plt.ylabel("Actual Stage")
-
-plt.xticks(
-    range(len(stage_order)),
-    stage_order,
-    rotation=30
-)
-
-plt.yticks(
-    range(len(stage_order)),
-    stage_order
-)
-
-for i in range(len(stage_order)):
-    for j in range(len(stage_order)):
-        plt.text(
-            j,
-            i,
-            cm[i, j],
-            ha="center",
-            va="center"
-        )
-
-plt.colorbar()
-plt.tight_layout()
-
-plt.savefig(
-    RESULT_DIR / "stage_confusion_matrix.png",
-    dpi=300
-)
-
-plt.close()
-
-# Save evaluation metrics
-metrics = {
-    "fruit_accuracy": float(fruit_accuracy),
-    "stage_accuracy": float(stage_accuracy),
-    "total_test_images": int(len(df)),
-    "fruit_classes": fruit_names,
-    "stage_classes": stage_names
-}
-
-with open(
-    RESULT_DIR / "evaluation_metrics.json",
-    "w"
-) as f:
-    json.dump(metrics, f, indent=4)
-
-print("\nEVALUATION COMPLETED!")
-
-print("Results saved in:", RESULT_DIR)
-print("Confusion matrix:", RESULT_DIR / "stage_confusion_matrix.png")
-print("Metrics:", RESULT_DIR / "evaluation_metrics.json")
-
-tf.keras.backend.clear_session()
+if __name__ == '__main__':
+    evaluate_test_split()

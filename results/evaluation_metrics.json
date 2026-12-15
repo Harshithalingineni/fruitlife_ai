@@ -1,11 +1,10 @@
 {
-    "fruit_accuracy": 1.0,
-    "stage_accuracy": 0.8605577689243028,
-    "total_test_images": 251,
+    "fruit_accuracy": 0.9956331877729258,
+    "stage_accuracy": 0.9039301310043668,
+    "total_test_images": 229,
     "fruit_classes": [
         "Dragon_Fruit",
         "Grape",
-        "Kiwi",
         "Orange",
         "Strawberry",
         "apple",
@@ -20,5 +19,50 @@
         "Ripe",
         "Overripe",
         "Spoiled"
-    ]
+    ],
+    "stage_classification_report": {
+        "Unripe": {
+            "precision": 0.9795918367346939,
+            "recall": 1.0,
+            "f1-score": 0.9896907216494846,
+            "support": 48.0
+        },
+        "Turning": {
+            "precision": 0.9069767441860465,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.8863636363636364,
+            "support": 45.0
+        },
+        "Ripe": {
+            "precision": 0.9302325581395349,
+            "recall": 0.8695652173913043,
+            "f1-score": 0.898876404494382,
+            "support": 46.0
+        },
+        "Overripe": {
+            "precision": 0.7777777777777778,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.8484848484848485,
+            "support": 45.0
+        },
+        "Spoiled": {
+            "precision": 0.95,
+            "recall": 0.8444444444444444,
+            "f1-score": 0.8941176470588236,
+            "support": 45.0
+        },
+        "accuracy": 0.9039301310043668,
+        "macro avg": {
+            "precision": 0.9089157833676106,
+            "recall": 0.9028019323671497,
+            "f1-score": 0.903506651610235,
+            "support": 229.0
+        },
+        "weighted avg": {
+            "precision": 0.9099347568823406,
+            "recall": 0.9039301310043668,
+            "f1-score": 0.9046154811429943,
+            "support": 229.0
+        }
+    }
 }

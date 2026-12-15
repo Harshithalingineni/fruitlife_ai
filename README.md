@@ -10,7 +10,7 @@ FruitLife AI is an open-source, Django-powered web application and deep learning
 ## Key Features
 
 - **Unified Fruit Scanner (One Image -> Complete Analysis):** Upload an image or capture via device camera (`navigator.mediaDevices.getUserMedia` with front/rear switching, preview, retake, remove, and upload fallback).
-- **MobileNetV2 Dual-Head Classification:** Predicts 10 fruit classes (`Apple`, `Banana`, `Custard Apple`, `Dragon Fruit`, `Grape`, `Kiwi`, `Mango`, `Orange`, `Pineapple`, `Strawberry`) and 5 ripeness stages (`Unripe`, `Turning`, `Ripe`, `Overripe`, `Spoiled`).
+- **MobileNetV2 Dual-Head Classification:** Predicts 9 fruit classes (`Apple`, `Banana`, `Custard Apple`, `Dragon Fruit`, `Grape`, `Mango`, `Orange`, `Pineapple`, `Strawberry`) and 5 ripeness stages (`Unripe`, `Turning`, `Ripe`, `Overripe`, `Spoiled`).
 - **YOLOv8 Fruit Object Detection (Pending Dataset):** Dataset validator (`training/validate_yolo_dataset.py`), trainer (`training/train_yolo.py`), and automatic bounding-box overlay when `ml_models/yolo_fruit.pt` is generated from a complete dataset.
 - **Visible Surface Condition Inspection:** OpenCV/NumPy color and sharpness cues with explicit transparency that photographs cannot assess internal rot, smell, taste, or food safety.
 - **Reference Nutrition & Shelf-Life Forecasting:** Documented USDA reference nutrition per 100 g plus approximate shelf-life range factoring in fruit type, ripeness, storage condition, surface observations, and optional IoT readings.

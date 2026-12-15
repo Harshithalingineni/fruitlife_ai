@@ -112,7 +112,7 @@ def answer_fruit_doctor_question(
             'fruit_name': None,
             'ripeness': detected_stage,
             'answer': (
-                'My knowledge base covers these 10 fruits: '
+                f'My knowledge base covers these {len(DISPLAY_FRUIT_CHOICES)} fruits: '
                 + ', '.join(DISPLAY_FRUIT_CHOICES)
                 + '. Please select a fruit or mention one of them in your question.'
             ),

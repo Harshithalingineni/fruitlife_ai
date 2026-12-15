@@ -11,7 +11,6 @@ MAX_IMAGE_DIMENSION = 8000
 RAW_TO_DISPLAY_FRUIT = {
     'Dragon_Fruit': 'Dragon Fruit',
     'Grape': 'Grape',
-    'Kiwi': 'Kiwi',
     'Orange': 'Orange',
     'Strawberry': 'Strawberry',
     'apple': 'Apple',
